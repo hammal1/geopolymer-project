@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>حلول جيوبوليميرية مستدامة — مشروع الدكتور عبد الرزاق حمال | قمة S³ 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing design system tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* 2. Arabic + editorial scientific typography */
+  --font-headline: 'Amiri', 'Source Serif 4', serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'IBM Plex Sans Arabic', 'Geist Mono', monospace;
+  --font-mono-ltr: 'Geist Mono', monospace;
+
+  /* Shape & effects */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: 0;
+  --label-tracking: 0.06em;
+
+  /* 3. Shared semantic, scale, spacing & motion tokens */
+  --positive: #2b6e52;
+  --warning: #d99000;
+  --focus: #1f4e5f;
+
+  /* Diagram & mineral specimen surface tokens */
+  --chip-warm-bg: #f5e6c4;
+  --chip-slate-bg: #e4eef2;
+  --chip-pine-bg: #e3efe9;
+  --clay-light: #d7b899;
+  --clay-deep: #9c6b43;
+  --ash-light: #b8bcc2;
+  --ash-deep: #626870;
+  --slag-light: #9eb0a8;
+  --slag-deep: #465b53;
+  --glass-light: #bfe0e6;
+  --glass-deep: #2a7886;
+  --chamotte-light: #dfb39d;
+  --chamotte-deep: #a54732;
+  --nano-light: #f4f7f9;
+  --nano-glow: #3b7ea1;
+  --water-raw: #8f6b47;
+  --water-raw-bg: #efe3d2;
+  --water-clean: #2b7a94;
+  --water-clean-bg: #dff1f6;
+  --heat-hot: #c94a38;
+  --heat-warm: #e89b3c;
+  --heat-cool: #2a6e82;
+  --pore-pocket: #fcfaf2;
+  --matrix-gel: #d9e4e8;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.35rem, 1.5rem + 3.1vw, 3.85rem);
+  --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.35rem);
+  --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.38rem);
+  --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ltr-code {
+  font-family: var(--font-mono-ltr);
+  letter-spacing: var(--label-tracking);
+  font-size: 0.88em;
+  unicode-bidi: isolate;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Briefing Defining Treatments */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.dossier-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+.subhead {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: 0;
+}
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--secondary);
+  margin: var(--space-md) 0 var(--space-lg) 0;
+  max-width: 65ch;
+}
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+}
+.caption {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.index-num {
+  font-family: var(--font-mono-ltr);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--badge-radius);
+  padding: 0.15rem 0.45rem;
+  display: inline-block;
+}
+
+/* Navigation strip inside masthead */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.nav-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.nav-anchor:hover {
+  background: var(--surface-container);
+  border-color: var(--secondary);
+}
+
+/* Hero asymmetric grid */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.pillar-mini {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 2px solid var(--secondary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.pillar-mini h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.pillar-mini p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+
+.dossier-profile-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.dossier-profile-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.dossier-profile-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.meta-key {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+.meta-val {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+/* Interactive buttons & chips */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: 0.6rem 1.15rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: 0.55rem 1rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn-secondary:hover {
+  background: var(--surface-container);
+}
+.btn-secondary[aria-pressed="true"],
+.step-tab[aria-selected="true"],
+.mode-chip[aria-pressed="true"] {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 1px var(--secondary);
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+  background: var(--chip-warm-bg);
+  color: var(--tertiary);
+}
+.tag-chip.slate {
+  background: var(--chip-slate-bg);
+  color: var(--secondary);
+}
+.tag-chip.pine {
+  background: var(--chip-pine-bg);
+  color: var(--positive);
+}
+
+/* Section 01: Raw Materials Atlas */
+.atlas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.specimen-btn {
+  text-align: right;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+  min-height: 108px;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.specimen-btn:hover {
+  background: var(--surface-container);
+  transform: translateY(-1px);
+}
+.specimen-btn[aria-pressed="true"] {
+  background: var(--surface-container-low);
+  box-shadow: 0 0 0 2px var(--secondary);
+  border-color: var(--secondary);
+}
+.specimen-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  display: block;
+}
+.specimen-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface);
+  margin: 0 0 0.25rem 0;
+}
+.specimen-sub {
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.detail-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.oxide-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.product-links-grid {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.product-link-item {
+  background: var(--surface-container);
+  border-right: 3px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.product-link-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--secondary);
+  margin-bottom: 0.15rem;
+}
+.product-link-item span {
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+
+/* Section 02: Reaction Mechanism Interactive Diagram */
+.reaction-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.step-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.step-tab {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 48px;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.step-tab:hover { background: var(--surface-container); }
+.step-tab .step-code {
+  font-family: var(--font-mono-ltr);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+.step-tab .step-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.svg-stage {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Section 03: Three Engineered Products */
+.product-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-xl);
+  align-items: start;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+}
+.product-block.reverse-visual {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.product-block:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.qual-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.qual-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.qual-box .q-label {
+  display: block;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: 0.15rem;
+}
+.qual-box .q-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* Qualitative bar meters (no numbers!) */
+.meter-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.meter-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 92px;
+  gap: var(--space-sm);
+  align-items: center;
+  font-size: 0.85rem;
+}
+.meter-track {
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+}
+.meter-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.meter-fill.pine { background: var(--data-3); }
+.meter-fill.gold { background: var(--data-2); }
+.meter-fill.brick { background: var(--data-4); }
+
+/* Section 04: Synergy Explorer Table & Pathway */
+.synergy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.synergy-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  text-align: right;
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.synergy-card:hover { background: var(--surface-container); }
+.synergy-card[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--secondary);
+  border-color: var(--secondary);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  font-size: 0.9375rem;
+}
+.matrix-table th {
+  text-align: right;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+}
+.matrix-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.matrix-table tr:last-child td { border-bottom: none; }
+
+/* Section 05: Readiness, Science Foundations & Contact */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.roadmap-step {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  position: relative;
+}
+.roadmap-step.is-current {
+  border-color: var(--secondary);
+  box-shadow: inset 0 3px 0 var(--primary-container);
+}
+.roadmap-step.is-next {
+  border-color: var(--secondary);
+  background: var(--surface-container);
+}
+.status-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-xs);
+}
+.status-done { background: var(--chip-pine-bg); color: var(--positive); }
+.status-current { background: var(--primary-container); color: var(--on-primary-container); }
+.status-next { background: var(--chip-slate-bg); color: var(--secondary); }
+.status-future { background: var(--surface-container-high); color: var(--on-surface-variant); }
+
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.pub-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.pub-card h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.pub-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.contact-row:last-of-type { border-bottom: none; }
+.copy-feedback {
+  margin-top: var(--space-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--positive);
+  min-height: 1.4em;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .hero-layout,
+  .atlas-layout,
+  .reaction-shell,
+  .product-block,
+  .product-block.reverse-visual,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .hero-pillars,
+  .specimen-grid,
+  .step-tabs,
+  .synergy-grid,
+  .roadmap-grid,
+  .pub-grid,
+  .qual-strip {
+    grid-template-columns: 1fr;
+  }
+  .meter-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- HERO / EDITORIAL DOSSIER MASTHEAD -->
+  <header class="reveal is-visible">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">ملف بحثي تطبيقي · قمة <bdi dir="ltr" class="ltr-code">S³ 2026</bdi></span>
+        <span class="dossier-meta">جامعة حلب · كلية الهندسة الكهربائية والإلكترونية · قسم العلوم الأساسية</span>
+      </div>
+      <span class="dossier-meta">الكيمياء الصناعية وتقانات الجيوبوليمير</span>
+    </div>
+
+    <div class="hero-layout">
+      <div>
+        <h1 class="title">حلول جيوبوليميرية مستدامة</h1>
+        <p class="standfirst">من الغضار السوري والمخلفات الصناعية ومخلفات الهدم إلى منظومة متكاملة من العوازل الحرارية، والخرسانة الهندسية المقاومة، وأغشية تنقية المياه الصناعية عبر كيمياء التنشيط القلوي منخفض الطاقة.</p>
+        <p class="prose">
+          تواجه قطاعات البناء والصناعة تحدياً مزدوجاً يتمثل في تكدّس المخلفات الصناعية ومخلفات الهدم، وتلوّث المصادر المائية بالمطروحات العضوية والصناعية، بالتوازي مع الأثر البيئي واستهلاك الطاقة المرتفع في صناعة الإسمنت البورتلندي التقليدي. يقدّم هذا المشروع إطاراً علمياً وتطبيقياً يربط بين التوصيف المعدني والكيميائي الدقيق للخامات المحلية، وهندسة الشبكة الألومينوسيليكاتية ثلاثية الأبعاد، لإنتاج مواد هندسية وبيئية وظيفية من دون أفران حرق عالية الانبعاثات.
+        </p>
+
+        <nav class="section-nav" aria-label="أقسام الملف العلمي">
+          <a class="nav-anchor" href="#sec-materials"><span class="index-num">01</span> الخامات والمخلفات</a>
+          <a class="nav-anchor" href="#sec-chemistry"><span class="index-num">02</span> آلية التنشيط القلوي</a>
+          <a class="nav-anchor" href="#sec-products"><span class="index-num">03</span> البنية المجهرية للمنتجات</a>
+          <a class="nav-anchor" href="#sec-synergy"><span class="index-num">04</span> مصفوفة الترابط العلمي</a>
+          <a class="nav-anchor" href="#sec-readiness"><span class="index-num">05</span> الجاهزية والشراكات</a>
+        </nav>
+
+        <div class="hero-pillars">
+          <div class="pillar-mini">
+            <span class="index-num">01</span>
+            <h3>عوازل حرارية مسامية</h3>
+            <p>استثمار مخلفات الهدم والأحجار الغضارية والإرغاء الكيميائي لحجز الهواء الساكن وخفض الانتقال الحراري.</p>
+          </div>
+          <div class="pillar-mini">
+            <span class="index-num">02</span>
+            <h3>خرسانة مقاومة ومدعّمة</h3>
+            <p>دمج الرماد المتطاير ونفايات الزجاج والسيليكا النانوية لتعزيز الترابط البيني ومقاومة الحرارة والأحماض.</p>
+          </div>
+          <div class="pillar-mini">
+            <span class="index-num">03</span>
+            <h3>أغشية تنقية المياه</h3>
+            <p>منظومة ثنائية المرحلة من الغضار المكلس والمخلفات الخزفية والزجاجية لادمصاص الملوثات العضوية وحجز البكتيريا.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside-box" aria-label="بطاقة التعريف الأكاديمي">
+        <span class="tag-chip slate">الباحث الرئيسي والمؤسس</span>
+        <h2 class="section-title" style="margin-top: var(--space-sm); font-size: 1.55rem;">الدكتور عبد الرزاق حمال</h2>
+        <p class="caption" style="margin: 0;">أكاديمي وباحث متخصص في الكيمياء الصناعية وتقانات النانو والمواد الجيوبوليميرية</p>
+        <ul class="dossier-profile-list">
+          <li>
+            <span class="meta-key">الانتماء المؤسسي</span>
+            <span class="meta-val">جامعة حلب — كلية الهندسة الكهربائية والإلكترونية، قسم العلوم الأساسية</span>
+          </li>
+          <li>
+            <span class="meta-key">العضويات العلمية</span>
+            <span class="meta-val">الجمعية الملكية للكيمياء (<bdi dir="ltr" class="ltr-code">RSC</bdi>) · الجمعية الكيميائية الأمريكية (<bdi dir="ltr" class="ltr-code">ACS</bdi>) · منصة أريد العلمية (<bdi dir="ltr" class="ltr-code">ARID</bdi>)</span>
+          </li>
+          <li>
+            <span class="meta-key">منهجية التوصيف المخبري</span>
+            <span class="meta-val">التحليل الطيفي والتبنيوي عبر <bdi dir="ltr" class="ltr-code">XRF · XRD · FTIR · AFM · DTA</bdi></span>
+          </li>
+          <li>
+            <span class="meta-key">حالة الجاهزية الواقعية</span>
+            <span class="meta-val">أبحاث علمية محكّمة ونماذج مخبرية مُثبتة — التوجه نحو تأسيس خط إنتاج تجريبي</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- SECTION 01: RAW MATERIALS & INDUSTRIAL WASTE ATLAS -->
+  <section id="sec-materials" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">01 · الخامات والمخلفات</span>
+        <span class="dossier-meta">أطلس الموارد المحلية والمخلفات الصناعية ومخلفات الهدم</span>
+      </div>
+      <span class="dossier-meta">تحديد تفاعلي للدور الكيميائي والارتباط الإنتاجي</span>
+    </div>
+
+    <h2 class="section-title">تحويل الخامات الغضارية والمخلفات الصلبة إلى وحدات بناء ألومينوسيليكاتية نشطة</h2>
+    <p class="prose">
+      لا تعتمد كيمياء الجيوبوليمير على مادة خام واحدة معزولة، بل تقوم على تكامل مدروس بين مصادر السيليكا النشطة، ومصادر الألومينا القابلة للانحلال القلوي، والمصادر الكالسيومية أو المعدّلة للبنية النانوية. اختر أي خامة أو مخلف صناعي من الأطلس أدناه لاستعراض بنيته المجهرية، ومساره الكيميائي، والمنتجات التي يسهم في تشكيلها.
+    </p>
+
+    <div class="atlas-layout">
+      <div class="specimen-grid" role="group" aria-label="قائمة الخامات والمخلفات الصناعية">
+        <!-- Specimen 1: Clay & Calcined Clay -->
+        <button type="button" class="specimen-btn" data-material="clay" aria-pressed="true" onclick="selectMaterial('clay')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Layered phyllosilicate clay platelets transitioning to activated calcined clay -->
+            <path d="M8 22 Q28 16 48 22 T72 20" fill="none" stroke="var(--clay-deep)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 34 Q28 28 48 34 T72 32" fill="none" stroke="var(--clay-light)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M8 46 Q28 40 48 46 T72 44" fill="none" stroke="var(--clay-deep)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M8 58 Q28 52 48 58 T72 56" fill="none" stroke="var(--clay-light)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="56" cy="24" r="4" fill="var(--data-2)"/>
+            <circle cx="26" cy="52" r="3.5" fill="var(--secondary)"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">الغضار والغضار المكلس</h3>
+            <p class="specimen-sub">صفائح ألومينوسيليكاتية طبيعية تُنشّط حرارياً لتكوين طور لا متبلور عالي التفاعل.</p>
+          </div>
+        </button>
+
+        <!-- Specimen 2: Fly Ash -->
+        <button type="button" class="specimen-btn" data-material="flyash" aria-pressed="false" onclick="selectMaterial('flyash')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Spherical vitrified fly ash cenospheres -->
+            <circle cx="28" cy="30" r="14" fill="var(--ash-light)" stroke="var(--ash-deep)" stroke-width="1.5"/>
+            <circle cx="24" cy="25" r="4" fill="var(--surface-container-low)" opacity="0.7"/>
+            <circle cx="53" cy="26" r="10" fill="var(--ash-deep)" stroke="var(--on-surface)" stroke-width="1"/>
+            <circle cx="50" cy="23" r="3" fill="var(--ash-light)" opacity="0.6"/>
+            <circle cx="48" cy="54" r="13" fill="var(--ash-light)" stroke="var(--ash-deep)" stroke-width="1.5"/>
+            <circle cx="20" cy="56" r="8" fill="var(--ash-deep)" opacity="0.85"/>
+            <circle cx="64" cy="44" r="5" fill="var(--data-4)" opacity="0.75"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">الرماد المتطاير</h3>
+            <p class="specimen-sub">حبيبات كروية دقيقة غنية بالسيليكا والألومينا وأكسيد الحديد من نواتج الاحتراق الصناعي.</p>
+          </div>
+        </button>
+
+        <!-- Specimen 3: Furnace Slag -->
+        <button type="button" class="specimen-btn" data-material="slag" aria-pressed="false" onclick="selectMaterial('slag')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Angular glassy slag grains -->
+            <polygon points="14,22 36,12 42,32 20,38" fill="var(--slag-light)" stroke="var(--slag-deep)" stroke-width="1.5"/>
+            <polygon points="44,16 68,20 62,42 40,36" fill="var(--slag-deep)" stroke="var(--on-surface)" stroke-width="1"/>
+            <polygon points="16,44 38,42 44,64 18,66" fill="var(--slag-deep)" opacity="0.88"/>
+            <polygon points="46,44 68,46 64,68 48,64" fill="var(--slag-light)" stroke="var(--slag-deep)" stroke-width="1.5"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">خبث الأفران</h3>
+            <p class="specimen-sub">مخلفات معدنية زجاجية غنية بالكالسيوم والسيليكا والألومينا تعزّز التصلّب والربط المزدوج.</p>
+          </div>
+        </button>
+
+        <!-- Specimen 4: Glass & Ceramic Waste -->
+        <button type="button" class="specimen-btn" data-material="glass" aria-pressed="false" onclick="selectMaterial('glass')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Translucent glass cullet shards + ceramic fragments -->
+            <polygon points="14,18 44,14 34,42 12,34" fill="var(--glass-light)" stroke="var(--glass-deep)" stroke-width="1.5"/>
+            <polygon points="42,22 68,16 64,46 38,38" fill="var(--glass-deep)" opacity="0.78"/>
+            <polygon points="18,46 46,44 38,68 14,62" fill="var(--chamotte-light)" stroke="var(--chamotte-deep)" stroke-width="1.5"/>
+            <polygon points="46,48 68,52 62,68 42,66" fill="var(--glass-light)" stroke="var(--glass-deep)" stroke-width="1.2"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">نفايات الزجاج والسيراميك</h3>
+            <p class="specimen-sub">مصدر سيليكاتي لابلوري وألوميني يولّد سيليكات ذوابة لإغلاق الفجوات وتعزيز الترابط.</p>
+          </div>
+        </button>
+
+        <!-- Specimen 5: Refractory Chamotte & CDW -->
+        <button type="button" class="specimen-btn" data-material="chamotte" aria-pressed="false" onclick="selectMaterial('chamotte')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Crushed chamotte brick & siliceous-calcareous demolition aggregate -->
+            <polygon points="12,16 40,14 44,36 16,38" fill="var(--chamotte-deep)" stroke="var(--on-surface)" stroke-width="1"/>
+            <polygon points="46,16 68,22 66,42 46,38" fill="var(--clay-light)" stroke="var(--clay-deep)" stroke-width="1.4"/>
+            <polygon points="14,44 36,42 40,66 12,64" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+            <polygon points="42,46 68,46 66,66 44,64" fill="var(--chamotte-light)" stroke="var(--chamotte-deep)" stroke-width="1.4"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">الأحجار الحرارية ومخلفات الهدم</h3>
+            <p class="specimen-sub">شاموت الأفران والآجر الغضاري والركام السيليسي-الكلسي كمواد أولية مكلسة مسبقاً.</p>
+          </div>
+        </button>
+
+        <!-- Specimen 6: Silica Sand & Nano-Silica -->
+        <button type="button" class="specimen-btn" data-material="nanosilica" aria-pressed="false" onclick="selectMaterial('nanosilica')">
+          <svg class="specimen-thumb" viewBox="0 0 80 80" aria-hidden="true">
+            <rect width="80" height="80" fill="var(--surface-container)" />
+            <!-- Sol-gel mesoporous nano-silica clusters -->
+            <circle cx="40" cy="40" r="24" fill="var(--nano-light)" stroke="var(--nano-glow)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="32" cy="34" r="6" fill="var(--nano-glow)"/>
+            <circle cx="46" cy="32" r="5" fill="var(--secondary)"/>
+            <circle cx="40" cy="44" r="6.5" fill="var(--nano-glow)"/>
+            <circle cx="28" cy="46" r="4" fill="var(--secondary)"/>
+            <circle cx="51" cy="45" r="4.5" fill="var(--nano-glow)"/>
+            <circle cx="38" cy="24" r="3.5" fill="var(--data-3)"/>
+          </svg>
+          <div>
+            <h3 class="specimen-title">الرمل السيليسي والسيليكا النانوية</h3>
+            <p class="specimen-sub">رمل سيليسي نقي وسيليكا نانوية محضّرة بطريقة <bdi dir="ltr" class="ltr-code">Sol-Gel</bdi> لملء الفجوات النانوية.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Detail card synchronized with selected specimen -->
+      <article class="figure-card" id="material-detail-card" aria-live="polite">
+        <div class="detail-panel-head">
+          <span class="tag-chip" id="mat-category">خامة طبيعية منشّطة حرارياً</span>
+          <span class="index-num" id="mat-code">RAW · 01</span>
+        </div>
+        <h3 class="section-title" id="mat-title" style="font-size: 1.5rem;">الغضار السوري والغضار المكلس</h3>
+        <p class="prose" id="mat-desc">
+          يمتلك الغضار الخام بنية ألومينوسيليكاتية طبقية غنية بثنائي أكسيد السيليسيوم وأكسيد الألمنيوم. عبر التكليس الحراري المعتدل، تتفكك المجموعات الهيدروكسيلية (<bdi dir="ltr" class="ltr-code">Al–OH</bdi>) وتتحوّل البنية البلورية الكاولينيتية إلى طور «الغضار المكلس» اللابلوري عالي الفعالية، مما يضاعف قابليته للانحلال في الوسط القلوي وتكوين شبكة الجيوبوليمير.
+        </p>
+        <div>
+          <span class="meta-key">الأكاسيد والأطوار المميزة:</span>
+          <div class="oxide-tags" id="mat-oxides">
+            <span class="tag-chip slate"><bdi dir="ltr" class="ltr-code">SiO₂</bdi> بنية سيليكاتية رئيسية</span>
+            <span class="tag-chip slate"><bdi dir="ltr" class="ltr-code">Al₂O₃</bdi> مصدر الألومينات الرباعية</span>
+            <span class="tag-chip pine">طور لابلوري نشط بعد التكليس</span>
+          </div>
+        </div>
+        <div class="product-links-grid" id="mat-products">
+          <div class="product-link-item">
+            <strong>الارتباط مع أغشية تنقية المياه</strong>
+            <span>يمثل الغضار المكلس المصفوفة الأساسية للغشاء الجيوبوليميري، ويوفر شبكة مسامية متجانسة وقابلة للتعديل بالمخلفات الخزفية والشاموت.</span>
+          </div>
+          <div class="product-link-item">
+            <strong>الارتباط مع الخرسانة والعوازل</strong>
+            <span>يرفع توازن السيليكا والألومينا في الخلطات الهندسية، ويمنح استقراراً حرارياً ومقاومة كيميائية عالية للشبكة الرابطة.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 02: ALKALINE ACTIVATION & 3D ALUMINOSILICATE NETWORK -->
+  <section id="sec-chemistry" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">02 · الآلية الجزيئية</span>
+        <span class="dossier-meta">التنشيط القلوي وبناء الشبكة الألومينوسيليكاتية ثلاثية الأبعاد</span>
+      </div>
+      <span class="dossier-meta">بلمرة غير عضوية لطيفة دون أفران كلنكر</span>
+    </div>
+
+    <h2 class="section-title">كيف تتحوّل المخلفات السيليكاتية إلى بوليمير معدني متين من دون حرق؟</h2>
+    <p class="prose">
+      على عكس الإسمنت البورتلندي الذي يتطلب حرق الحجر الكلسي عند درجات حرارة شديدة الارتفاع مع انبعاثات كربونية كبيرة، تعتمد كيمياء الجيوبوليمير على تفاعل بلمرة غير عضوية في وسط قلوي منشط (مزيج هيدروكسيد الصوديوم <bdi dir="ltr" class="ltr-code">NaOH</bdi> وسيليكات الصوديوم <bdi dir="ltr" class="ltr-code">Na₂SiO₃</bdi>) ومعالجة حرارية لطيفة. تتبع كل مرحلة من التفاعل أدناه لفهم التحوّل البنيوي خطوة بخطوة:
+    </p>
+
+    <div class="step-tabs" role="tablist" aria-label="مراحل تشكل الشبكة الجيوبوليميرية">
+      <button type="button" class="step-tab" role="tab" aria-selected="true" data-step="0" onclick="selectReactionStep(0)">
+        <span class="step-code">STEP 01</span>
+        <span class="step-name">الانحلال القلوي</span>
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="1" onclick="selectReactionStep(1)">
+        <span class="step-code">STEP 02</span>
+        <span class="step-name">تشكّل المونومرات</span>
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="2" onclick="selectReactionStep(2)">
+        <span class="step-code">STEP 03</span>
+        <span class="step-name">التكثيف والبلمرة</span>
+      </button>
+      <button type="button" class="step-tab" role="tab" aria-selected="false" data-step="3" onclick="selectReactionStep(3)">
+        <span class="step-code">STEP 04</span>
+        <span class="step-name">الشبكة والهلام الوظيفي</span>
+      </button>
+    </div>
+
+    <div class="reaction-shell">
+      <div class="figure-card" style="padding: var(--space-md);">
+        <div class="svg-stage">
+          <svg id="reaction-svg" viewBox="0 0 720 400" role="img" aria-label="مخطط تفاعلي لآلية التنشيط القلوي وتكوين الشبكة الألومينوسيليكاتية">
+            <!-- Background architectural grid -->
+            <defs>
+              <pattern id="chemGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M 36 0 L 0 0 0 36" fill="none" stroke="var(--outline-variant)" stroke-width="0.6" opacity="0.55"/>
+              </pattern>
+            </defs>
+            <rect width="720" height="400" fill="url(#chemGrid)" />
+
+            <!-- Top equation / status ribbon -->
+            <rect x="20" y="16" width="680" height="40" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text id="rx-banner-text" x="360" y="42" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="700">
+              المرحلة ١: مهاجمة المحلول القلوي المنشط للسطوح السيليكاتية والألومينية وكسر روابط Si–O و Al–O
+            </text>
+
+            <!-- STAGE 1 GROUP: Dissolution -->
+            <g id="rx-stage-0" opacity="1">
+              <!-- Solid precursor cluster -->
+              <polygon points="85,155 170,120 225,175 205,260 115,275 70,215" fill="var(--clay-light)" stroke="var(--clay-deep)" stroke-width="2.5"/>
+              <text x="148" y="196" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">خامة ألومينوسيليكاتية</text>
+              <text x="148" y="218" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" direction="ltr">SiO₂ + Al₂O₃ (الغضار المكلس / الرماد)</text>
+
+              <!-- Alkaline activator stream -->
+              <path d="M 330 140 C 280 140, 265 175, 232 185" fill="none" stroke="var(--secondary)" stroke-width="3.5" stroke-dasharray="6 4"/>
+              <path d="M 330 235 C 280 235, 265 215, 222 215" fill="none" stroke="var(--secondary)" stroke-width="3.5" stroke-dasharray="6 4"/>
+              <rect x="335" y="122" width="160" height="130" rx="6" fill="var(--chip-slate-bg)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="415" y="158" text-anchor="middle" fill="var(--secondary)" font-size="15" font-weight="700">المحلول القلوي المنشط</text>
+              <text x="415" y="184" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="600" direction="ltr">NaOH + Na₂SiO₃</text>
+              <text x="415" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">حلمأة قلوية لطيفة</text>
+              <text x="415" y="232" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="600">دون حرق أو كلنكر</text>
+
+              <!-- Released OH- ions attacking -->
+              <circle cx="255" cy="150" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="255" y="155" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700" direction="ltr">OH⁻</text>
+              <circle cx="265" cy="248" r="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="265" y="253" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700" direction="ltr">Na⁺</text>
+
+              <!-- Output summary box -->
+              <rect x="528" y="138" width="168" height="98" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="612" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">تفكك السطح الصلب</text>
+              <text x="612" y="194" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">تحرير السيليكات والألومينات</text>
+              <text x="612" y="214" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">نحو الطور الهلامي النشط</text>
+            </g>
+
+            <!-- STAGE 2 GROUP: Tetrahedral Monomers -->
+            <g id="rx-stage-1" opacity="0.14">
+              <!-- Silicate Tetrahedron [SiO4] -->
+              <polygon points="185,115 125,220 245,220" fill="var(--chip-slate-bg)" stroke="var(--secondary)" stroke-width="2.5"/>
+              <line x1="185" y1="115" x2="185" y2="180" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="185" cy="180" r="18" fill="var(--secondary)"/>
+              <text x="185" y="185" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700" direction="ltr">Si</text>
+              <circle cx="185" cy="115" r="11" fill="var(--data-4)"/><text x="185" y="119" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <circle cx="125" cy="220" r="11" fill="var(--data-4)"/><text x="125" y="224" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <circle cx="245" cy="220" r="11" fill="var(--data-4)"/><text x="245" y="224" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <text x="185" y="258" text-anchor="middle" fill="var(--secondary)" font-size="14" font-weight="700" direction="ltr">رباعي سطوح السيليكات [SiO₄]</text>
+
+              <!-- Aluminate Tetrahedron [AlO4]- -->
+              <polygon points="485,115 425,220 545,220" fill="var(--chip-warm-bg)" stroke="var(--tertiary)" stroke-width="2.5"/>
+              <line x1="485" y1="115" x2="485" y2="180" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="485" cy="180" r="18" fill="var(--data-2)"/>
+              <text x="485" y="185" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="700" direction="ltr">Al⁻</text>
+              <circle cx="485" cy="115" r="11" fill="var(--data-4)"/><text x="485" y="119" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <circle cx="425" cy="220" r="11" fill="var(--data-4)"/><text x="425" y="224" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <circle cx="545" cy="220" r="11" fill="var(--data-4)"/><text x="545" y="224" text-anchor="middle" fill="var(--on-error)" font-size="10" font-weight="700">O</text>
+              <text x="485" y="258" text-anchor="middle" fill="var(--tertiary)" font-size="14" font-weight="700" direction="ltr">رباعي سطوح الألومينات [AlO₄]⁻</text>
+
+              <!-- Na+ counter ion -->
+              <circle cx="605" cy="175" r="18" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="605" y="180" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="700" direction="ltr">Na⁺</text>
+              <text x="605" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">موازن الشحنة</text>
+            </g>
+
+            <!-- STAGE 3 GROUP: Oligomer Condensation -->
+            <g id="rx-stage-2" opacity="0.14">
+              <!-- Shared Oxygen Bridges: Si - O - Al - O - Si -->
+              <line x1="120" y1="190" x2="600" y2="190" stroke="var(--outline)" stroke-width="3"/>
+              <line x1="250" y1="190" x2="250" y2="275" stroke="var(--outline)" stroke-width="2.5"/>
+              <line x1="470" y1="190" x2="470" y2="115" stroke="var(--outline)" stroke-width="2.5"/>
+
+              <circle cx="130" cy="190" r="20" fill="var(--secondary)"/><text x="130" y="195" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">Si</text>
+              <circle cx="195" cy="190" r="13" fill="var(--data-4)"/><text x="195" y="194" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">O</text>
+              <circle cx="250" cy="190" r="20" fill="var(--data-2)"/><text x="250" y="195" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">Al</text>
+              <circle cx="315" cy="190" r="13" fill="var(--data-4)"/><text x="315" y="194" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">O</text>
+              <circle cx="375" cy="190" r="20" fill="var(--secondary)"/><text x="375" y="195" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">Si</text>
+              <circle cx="425" cy="190" r="13" fill="var(--data-4)"/><text x="425" y="194" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">O</text>
+              <circle cx="470" cy="190" r="20" fill="var(--secondary)"/><text x="470" y="195" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">Si</text>
+              <circle cx="530" cy="190" r="13" fill="var(--data-4)"/><text x="530" y="194" text-anchor="middle" fill="var(--on-error)" font-size="11" font-weight="700">O</text>
+              <circle cx="590" cy="190" r="20" fill="var(--data-2)"/><text x="590" y="195" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">Al</text>
+
+              <circle cx="250" cy="268" r="15" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="250" y="273" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="700" direction="ltr">Na⁺</text>
+
+              <rect x="190" y="88" width="340" height="44" rx="5" fill="var(--chip-pine-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+              <text x="360" y="115" text-anchor="middle" fill="var(--positive)" font-size="13" font-weight="700">تكثيف السلاسل الأوليغوميرية عبر جسور الأكسجين وطرد جزيئات الماء</text>
+            </g>
+
+            <!-- STAGE 4 GROUP: 3D Aluminosilicate Network -->
+            <g id="rx-stage-3" opacity="0.14">
+              <!-- 3D Cage Network -->
+              <rect x="65" y="85" width="380" height="220" rx="8" fill="var(--matrix-gel)" stroke="var(--secondary)" stroke-width="2"/>
+              <!-- Network bonds -->
+              <g stroke="var(--secondary)" stroke-width="2.2">
+                <line x1="120" y1="145" x2="210" y2="115"/>
+                <line x1="210" y1="115" x2="305" y2="145"/>
+                <line x1="305" y1="145" x2="395" y2="115"/>
+                <line x1="120" y1="145" x2="120" y2="235"/>
+                <line x1="210" y1="115" x2="210" y2="205"/>
+                <line x1="305" y1="145" x2="305" y2="235"/>
+                <line x1="395" y1="115" x2="395" y2="205"/>
+                <line x1="120" y1="235" x2="210" y2="205"/>
+                <line x1="210" y1="205" x2="305" y2="235"/>
+                <line x1="305" y1="235" x2="395" y2="205"/>
+                <line x1="120" y1="235" x2="255" y2="275"/>
+                <line x1="305" y1="235" x2="255" y2="275"/>
+              </g>
+              <!-- Cage nodes -->
+              <circle cx="120" cy="145" r="12" fill="var(--secondary)"/><text x="120" y="149" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700">Si</text>
+              <circle cx="210" cy="115" r="12" fill="var(--data-2)"/><text x="210" y="119" text-anchor="middle" fill="var(--on-primary-container)" font-size="10" font-weight="700">Al</text>
+              <circle cx="305" cy="145" r="12" fill="var(--secondary)"/><text x="305" y="149" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700">Si</text>
+              <circle cx="395" cy="115" r="12" fill="var(--data-2)"/><text x="395" y="119" text-anchor="middle" fill="var(--on-primary-container)" font-size="10" font-weight="700">Al</text>
+              <circle cx="120" cy="235" r="12" fill="var(--data-2)"/><text x="120" y="239" text-anchor="middle" fill="var(--on-primary-container)" font-size="10" font-weight="700">Al</text>
+              <circle cx="210" cy="205" r="12" fill="var(--secondary)"/><text x="210" y="209" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700">Si</text>
+              <circle cx="305" cy="235" r="12" fill="var(--data-2)"/><text x="305" y="239" text-anchor="middle" fill="var(--on-primary-container)" font-size="10" font-weight="700">Al</text>
+              <circle cx="395" cy="205" r="12" fill="var(--secondary)"/><text x="395" y="209" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700">Si</text>
+              <circle cx="255" cy="275" r="12" fill="var(--secondary)"/><text x="255" y="279" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700">Si</text>
+              <!-- Na+ / Ca2+ inside cage voids -->
+              <circle cx="165" cy="180" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1"/><text x="165" y="184" text-anchor="middle" fill="var(--on-primary-container)" font-size="9" font-weight="700" direction="ltr">Na⁺</text>
+              <circle cx="350" cy="180" r="10" fill="var(--positive)"/><text x="350" y="184" text-anchor="middle" fill="var(--on-primary)" font-size="9" font-weight="700" direction="ltr">Ca²⁺</text>
+
+              <!-- Functional Gel Outcomes on right -->
+              <rect x="468" y="92" width="224" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="580" y="116" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700" direction="ltr">هلام N-A-S-H ثلاثي الأبعاد</text>
+              <text x="580" y="136" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">عزل حراري ومقاومة كيميائية وحرارية</text>
+
+              <rect x="468" y="166" width="224" height="58" rx="5" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.5"/>
+              <text x="580" y="190" text-anchor="middle" fill="var(--positive)" font-size="13" font-weight="700" direction="ltr">تكامل C-A-S-H عند وجود الكالسيوم</text>
+              <text x="580" y="210" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">تصلّب مبكر وترابط إنشائي متين</text>
+
+              <rect x="468" y="240" width="224" height="58" rx="5" fill="var(--chip-warm-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <text x="580" y="264" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700">توجيه المسامية أو التراص النانوي</text>
+              <text x="580" y="284" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">إرغاء عازل · خرسانة مدعّمة · أغشية تنقية</text>
+            </g>
+
+            <!-- Bottom comparison ribbon -->
+            <rect x="20" y="330" width="680" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+            <text x="530" y="352" text-anchor="middle" fill="var(--secondary)" font-size="12.5" font-weight="700">مسار الجيوبوليمير: معالجة حرارية لطيفة وتنشيط قلوي</text>
+            <text x="530" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">استثمار مباشر للمخلفات وتقليص ملموس للبصمة الكربونية</text>
+            <line x1="355" y1="338" x2="355" y2="374" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="185" y="352" text-anchor="middle" fill="var(--data-4)" font-size="12.5" font-weight="700">المسار التقليدي: أفران حرق كلنكر عالية الطاقة</text>
+            <text x="185" y="370" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">تفكك كربونات الكالسيوم واستنزاف الموارد والطاقة</text>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="aside-box" id="reaction-detail" aria-live="polite">
+        <span class="tag-chip" id="rx-step-badge">المرحلة الأولى من أصل أربع</span>
+        <h3 class="section-title" id="rx-step-title" style="font-size: 1.45rem; margin-top: var(--space-sm);">الانحلال القلوي وكسر الروابط السطحية</h3>
+        <p class="prose" id="rx-step-desc">
+          عند مزج الخامات الغنية بالسيليكا والألومينا (مثل الغضار المكلس أو الرماد المتطاير أو مخلفات الآجر الغضاري) مع المحلول القلوي المنشط، تهاجم أيونات الهيدروكسيل (<bdi dir="ltr" class="ltr-code">OH⁻</bdi>) الروابط التساهمية <bdi dir="ltr" class="ltr-code">Si–O–Si</bdi> و<bdi dir="ltr" class="ltr-code">Si–O–Al</bdi> في الطور اللابلوري، محررةً مركبات ذائبة تمهّد لتكوين الطور الهلامي.
+        </p>
+        <div class="qual-box" style="margin-bottom: var(--space-md);">
+          <span class="q-label">العامل المتحكم في هذه المرحلة</span>
+          <span class="q-val" id="rx-step-control">توافر الطور اللابلوري الفعّال ونعومة الطحن وتوازن المحلول القلوي المنشط.</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="prevReactionStep()">المرحلة السابقة</button>
+          <button type="button" class="btn-primary" onclick="nextReactionStep()">المرحلة التالية</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 03: THREE ENGINEERED PRODUCTS & MICROSTRUCTURE -->
+  <section id="sec-products" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">03 · المخرجات الهندسية</span>
+        <span class="dossier-meta">البنية المجهرية وآلية العمل الوظيفي للمنتجات الثلاثة</span>
+      </div>
+      <span class="dossier-meta">مخططات مقطعية تفاعلية مستندة إلى النتائج المخبرية المحكّمة</span>
+    </div>
+
+    <h2 class="section-title">هندسة البنية المجهرية حسب التطبيق: عزل مسامي، تراص نانوي، وغشاء انتقائي</h2>
+    <p class="prose">
+      تكمن القوة العلمية للجيوبوليمير في إمكانية توجيه بنيته المجهرية نحو الغرض الهندسي المطلوب؛ فالتفاعل نفسه يمكن أن ينتج مادة عالية المسامية تحبس الحرارة، أو مصفوفة متراصة بالسيليكا النانوية تقاوم الأحمال والحرارة والمواد الكيميائية، أو غشاءً مسامياً منظماً يلتقط الملوثات العضوية والبكتيرية من المياه الصناعية.
+    </p>
+
+    <div style="display: grid; gap: var(--space-2xl);">
+
+      <!-- PRODUCT A: THERMAL INSULATION GEOPOLYMERS -->
+      <article class="product-block">
+        <div>
+          <span class="index-num">المنتج الأول · العزل الحراري</span>
+          <h3 class="section-title" style="font-size: 1.65rem; margin-top: var(--space-xs);">العوازل الحرارية الجيوبوليميرية المسامية</h3>
+          <p class="prose">
+            تُحضّر هذه العوازل من مخلفات الهدم والبناء (الآجر الغضاري الأحمر المطحون والركام السيليسي-الكلسي) مع الرمل السيليسي، وتُعزّز بمسحوق الألمنيوم الدقيق كعامل إرغاء كيميائي. يتفاعل الألمنيوم داخل الوسط القلوي مولّداً فقاعات غاز الهيدروجين (<bdi dir="ltr" class="ltr-code">H₂↑</bdi>) التي تشكّل شبكة من الجيوب الهوائية الساكنة داخل المصفوفة المتصلّبة.
+          </p>
+          <p class="prose">
+            تؤكّد التحليلات الإحصائية والنماذج المخبرية أن المسامية الظاهرية والكثافة الظاهرية هما العاملان الحاسمان في خفض التوصيل الحراري، نظراً لضعف ناقلية الهواء المحبوس داخل المسام مقارنةً بالطور الصلب، بينما يحدد ضبط النسبة المولية بين السيليكا والألومينا (<bdi dir="ltr" class="ltr-code">Si/Al</bdi>) التوازن الميكانيكي للجدران الحاملة للمسام.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="وضع البنية المسامية للعازل الحراري">
+            <button type="button" class="btn-secondary mode-chip" data-insul="balanced" aria-pressed="true" onclick="setInsulationMode('balanced')">توازن عازل — أحمال خفيفة</button>
+            <button type="button" class="btn-secondary mode-chip" data-insul="ultra" aria-pressed="false" onclick="setInsulationMode('ultra')">عزل حراري معزّز — مسامية موسّعة</button>
+          </div>
+
+          <div class="qual-strip" id="insul-qual">
+            <div class="qual-box">
+              <span class="q-label">التركيب التفاعلي</span>
+              <span class="q-val" id="insul-mix">آجر غضاري + ركام هدم + عامل إرغاء متوازن</span>
+            </div>
+            <div class="qual-box">
+              <span class="q-label">السلوك الفيزيائي</span>
+              <span class="q-val" id="insul-behavior">توازن أمثل بين جدران الألومينوسيليكات المتينة والفجوات الهوائية</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="detail-panel-head">
+            <strong style="font-size: 0.95rem;">مقطع مجهري لآلية العزل الحراري بالإرغاء الهيدروجيني</strong>
+            <span class="tag-chip slate">مخلفات الهدم + الرمل السيليسي</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="insulation-svg" viewBox="0 0 640 340" role="img" aria-label="مخطط مقطعي للبنية المسامية للعازل الحراري الجيوبوليميري وتشتت التدفق الحراري">
+              <rect width="640" height="340" fill="var(--background)"/>
+              <!-- Hot zone on right (RTL flow) -->
+              <rect x="520" y="20" width="100" height="300" rx="4" fill="var(--chip-warm-bg)" stroke="var(--heat-hot)" stroke-width="1.5"/>
+              <text x="570" y="48" text-anchor="middle" fill="var(--heat-hot)" font-size="13" font-weight="700">الوسط الساخن</text>
+              <text x="570" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">إجهاد حراري خارجي</text>
+
+              <!-- Cold zone on left -->
+              <rect x="20" y="20" width="100" height="300" rx="4" fill="var(--water-clean-bg)" stroke="var(--heat-cool)" stroke-width="1.5"/>
+              <text x="70" y="48" text-anchor="middle" fill="var(--heat-cool)" font-size="13" font-weight="700">الوسط المحمي</text>
+              <text x="70" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">تدفق حراري مخفّض</text>
+
+              <!-- Geopolymer porous slab -->
+              <rect x="135" y="20" width="370" height="300" rx="6" fill="var(--clay-light)" stroke="var(--clay-deep)" stroke-width="2"/>
+
+              <!-- Air-filled closed & interconnected pores (scaled dynamically via JS) -->
+              <g id="insul-pores">
+                <circle cx="190" cy="80" r="20" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="255" cy="68" r="14" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="325" cy="90" r="24" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="405" cy="72" r="16" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="460" cy="110" r="20" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+
+                <circle cx="178" cy="155" r="16" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="248" cy="148" r="25" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="330" cy="168" r="18" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="402" cy="152" r="22" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="465" cy="188" r="15" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+
+                <circle cx="195" cy="235" r="23" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="275" cy="245" r="17" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="348" cy="252" r="24" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+                <circle cx="425" cy="238" r="19" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+              </g>
+
+              <!-- Heat flux wavy attenuated paths -->
+              <path d="M 555 115 L 495 115 Q 465 90 435 125 T 370 115 T 290 125 T 210 118 L 130 122" fill="none" stroke="var(--heat-hot)" stroke-width="3" stroke-dasharray="6 4"/>
+              <path d="M 555 205 L 495 205 Q 450 225 415 190 T 340 205 T 260 192 T 185 210 L 130 205" fill="none" stroke="var(--heat-warm)" stroke-width="2.5" stroke-dasharray="5 5"/>
+
+              <!-- Attenuated arrows exiting left -->
+              <line x1="125" y1="122" x2="78" y2="122" stroke="var(--heat-cool)" stroke-width="2"/>
+              <polygon points="72,122 84,117 84,127" fill="var(--heat-cool)"/>
+              <line x1="125" y1="205" x2="78" y2="205" stroke="var(--heat-cool)" stroke-width="2"/>
+              <polygon points="72,205 84,200 84,210" fill="var(--heat-cool)"/>
+
+              <!-- Reaction badge inside bottom -->
+              <rect x="160" y="282" width="320" height="28" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <text x="320" y="301" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="600" direction="ltr">2Al + 2NaOH + 6H₂O → 2NaAl(OH)₄ + 3H₂↑ (تكوين الجيوب الهوائية)</text>
+            </svg>
+          </div>
+          <p class="caption" style="margin: var(--space-sm) 0 0 0;">
+            شكل توضيحي: تعيق الجيوب الهوائية الساكنة المتشكّلة بتفاعل الألمنيوم في الوسط القلوي مسار التوصيل الحراري، بينما تحافظ جدران الشبكة الألومينوسيليكاتية على تماسك القالب.
+          </p>
+        </div>
+      </article>
+
+      <!-- PRODUCT B: NANO-REINFORCED GEOPOLYMER CONCRETE -->
+      <article class="product-block reverse-visual">
+        <div class="figure-card">
+          <div class="detail-panel-head">
+            <strong style="font-size: 0.95rem;">البنية المجهرية للخرسانة الجيوبوليميرية المقاومة للحرارة والمواد الكيميائية</strong>
+            <span class="tag-chip pine">رماد متطاير + زجاج + سيليكا نانوية</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="concrete-svg" viewBox="0 0 640 340" role="img" aria-label="مخطط البنية المجهرية للخرسانة الجيوبوليميرية المدعمة بنفايات الزجاج والسيليكا النانوية ومقاومتها الحرارية والكيميائية">
+              <rect width="640" height="340" fill="var(--background)"/>
+
+              <!-- Concrete core matrix block -->
+              <rect x="30" y="64" width="580" height="236" rx="6" fill="var(--matrix-gel)" stroke="var(--secondary)" stroke-width="2"/>
+
+              <!-- Top external hazard zone -->
+              <rect x="30" y="14" width="580" height="38" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text id="conc-hazard-label" x="320" y="38" text-anchor="middle" fill="var(--secondary)" font-size="13.5" font-weight="700">
+                تعزيز الترابط البيني: السيليكا النانوية ونفايات الزجاج تغلقان المسامات الدقيقة
+              </text>
+
+              <!-- Aggregates & Fly Ash & Glass Shards inside matrix -->
+              <polygon points="75,130 145,112 162,165 95,180" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <polygon points="220,175 295,155 315,220 235,235" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+              <polygon points="445,135 530,120 555,185 465,195" fill="var(--data-context)" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+
+              <!-- Dissolved Glass Waste reactive zones -->
+              <polygon points="168,118 210,104 202,148 165,142" fill="var(--glass-light)" stroke="var(--glass-deep)" stroke-width="1.8"/>
+              <polygon points="348,195 398,184 412,232 355,238" fill="var(--glass-light)" stroke="var(--glass-deep)" stroke-width="1.8"/>
+
+              <!-- Fly ash spheres -->
+              <circle cx="370" cy="122" r="24" fill="var(--ash-light)" stroke="var(--ash-deep)" stroke-width="1.5"/>
+              <circle cx="130" cy="242" r="22" fill="var(--ash-light)" stroke="var(--ash-deep)" stroke-width="1.5"/>
+              <circle cx="515" cy="245" r="23" fill="var(--ash-light)" stroke="var(--ash-deep)" stroke-width="1.5"/>
+
+              <!-- Nano-silica clusters filling ITZ interfacial gaps -->
+              <g id="conc-nano-dots" fill="var(--secondary)">
+                <circle cx="156" cy="148" r="4.5"/><circle cx="163" cy="158" r="4"/><circle cx="172" cy="152" r="4.5"/>
+                <circle cx="212" cy="170" r="4.5"/><circle cx="218" cy="182" r="4"/><circle cx="226" cy="162" r="4"/>
+                <circle cx="318" cy="186" r="4.5"/><circle cx="326" cy="196" r="4"/><circle cx="334" cy="180" r="4.5"/>
+                <circle cx="435" cy="160" r="4.5"/><circle cx="442" cy="172" r="4"/><circle cx="452" cy="184" r="4.5"/>
+                <circle cx="290" cy="252" r="4.5"/><circle cx="302" cy="260" r="4"/><circle cx="278" cy="264" r="4"/>
+              </g>
+
+              <!-- Dynamic highlight overlay group controlled by JS -->
+              <g id="conc-shield-thermal" opacity="0">
+                <rect x="30" y="64" width="580" height="14" fill="var(--heat-hot)"/>
+                <path d="M 140 52 L 140 62 M 260 52 L 260 62 M 380 52 L 380 62 M 500 52 L 500 62" stroke="var(--heat-hot)" stroke-width="3"/>
+                <text x="320" y="98" text-anchor="middle" fill="var(--heat-hot)" font-size="12.5" font-weight="700">شبكة Si–O–Al المستقرة حرارياً تقاوم التفكك مقارنة بهيدروكسيد الكالسيوم في الإسمنت العادي</text>
+              </g>
+
+              <g id="conc-shield-chem" opacity="0">
+                <rect x="30" y="64" width="580" height="14" fill="var(--positive)"/>
+                <circle cx="160" cy="54" r="7" fill="var(--data-4)"/><text x="160" y="58" text-anchor="middle" fill="var(--on-error)" font-size="8" font-weight="700">H⁺</text>
+                <circle cx="320" cy="54" r="7" fill="var(--data-4)"/><text x="320" y="58" text-anchor="middle" fill="var(--on-error)" font-size="8" font-weight="700">SO₄</text>
+                <circle cx="480" cy="54" r="7" fill="var(--data-4)"/><text x="480" y="58" text-anchor="middle" fill="var(--on-error)" font-size="8" font-weight="700">Cl⁻</text>
+                <text x="320" y="98" text-anchor="middle" fill="var(--positive)" font-size="12.5" font-weight="700">انعدام المركبات القاعدية القابلة للغسل يمنع تآكل المصفوفة في الأوساط الحمضية والملحية</text>
+              </g>
+
+              <!-- Legend row at bottom -->
+              <rect x="44" y="266" width="552" height="26" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <circle cx="570" cy="279" r="5" fill="var(--secondary)"/>
+              <text x="558" y="283" text-anchor="end" fill="var(--on-surface)" font-size="11">سيليكا نانوية (Sol-Gel)</text>
+              <rect x="412" y="274" width="12" height="10" fill="var(--glass-light)" stroke="var(--glass-deep)"/>
+              <text x="404" y="283" text-anchor="end" fill="var(--on-surface)" font-size="11">نفايات زجاج متفاعلة</text>
+              <circle cx="265" cy="279" r="6" fill="var(--ash-light)" stroke="var(--ash-deep)"/>
+              <text x="253" y="283" text-anchor="end" fill="var(--on-surface)" font-size="11">حبيبات رماد متطاير</text>
+            </svg>
+          </div>
+          <p class="caption" style="margin: var(--space-sm) 0 0 0;">
+            شكل توضيحي: تتفاعل السيليكا النانوية فائقة المساحة السطحية مع المنشط القلوي لتسريع الترابط وملء الفجوات المجهرية، مما يمنح الخرسانة متانة إنشائية ومقاومة كيميائية وحرارية متقدمة.
+          </p>
+        </div>
+
+        <div>
+          <span class="index-num">المنتج الثاني · الخرسانة الهندسية</span>
+          <h3 class="section-title" style="font-size: 1.65rem; margin-top: var(--space-xs);">الخرسانة الجيوبوليميرية المدعّمة بالزجاج والسيليكا النانوية</h3>
+          <p class="prose">
+            تُصاغ هذه الخرسانة من الرماد المتطاير الصنف <bdi dir="ltr" class="ltr-code">F</bdi> والغضار المكلس والرمل السيليسي، وتُعزّز بجرعات موزونة من نفايات الزجاج المطحونة وجسيمات السيليكا النانوية المحضّرة مخبرياً بطريقة <bdi dir="ltr" class="ltr-code">Sol-Gel</bdi>. تسهم الشبكة الزجاجية المتفاعلة مع المحلول القلوي في توليد سيليكات ذوابة إضافية توثق الربط الكيميائي، بينما يؤدّي تجاوز الحد الموازن من الزجاج إلى بقاء حبيبات حرة غير مرتبطة تضعف التماسك.
+          </p>
+          <p class="prose">
+            بالمقابل، ترفع السيليكا النانوية سرعة التفاعل وجودة التعبئة البينية بشكل مطّرد، فتتجاوز المتانة البنيوية للخرسانة التقليدية وتكسبها مقاومة عالية للحرارة والأوساط الكيميائية القاسية.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="استعراض آليات مقاومة الخرسانة الجيوبوليميرية">
+            <button type="button" class="btn-secondary mode-chip" data-conc="nano" aria-pressed="true" onclick="setConcreteMode('nano')">الترابط النانوي</button>
+            <button type="button" class="btn-secondary mode-chip" data-conc="thermal" aria-pressed="false" onclick="setConcreteMode('thermal')">المقاومة الحرارية</button>
+            <button type="button" class="btn-secondary mode-chip" data-conc="chem" aria-pressed="false" onclick="setConcreteMode('chem')">المقاومة الكيميائية</button>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-md);">
+            <strong id="conc-detail-title" style="color: var(--secondary); display: block; margin-bottom: 0.25rem;">تعبئة الفجوات البينية بالسيليكا النانوية</strong>
+            <span id="conc-detail-body" style="font-size: 0.92rem;">تتمتع جسيمات السيليكا النانوية بمساحة سطحية نوعية كبيرة تسرّع تفاعلها مع المحلول القلوي المنشط لتشكيل هلام سيليكاتي إضافي يملأ الفراغات النانوية ويرفع التماسك الميكانيكي العام.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT C: WATER TREATMENT GEOPOLYMER MEMBRANES -->
+      <article class="product-block">
+        <div>
+          <span class="index-num">المنتج الثالث · معالجة المياه</span>
+          <h3 class="section-title" style="font-size: 1.65rem; margin-top: var(--space-xs);">الأغشية الجيوبوليميرية ثنائية المرحلة لتنقية المياه الصناعية</h3>
+          <p class="prose">
+            انطلاقاً من الغضار السوري المكلس، طُوّرت أقراص غشائية جيوبوليميرية مدعّمة بمخلفات الشاموت (بطانة أفران الإسمنت الحرارية)، أو نفايات السيراميك، أو نفايات الزجاج. وتعمل منظومة المعالجة المخصصة لمياه الصرف الصناعي — ولا سيما الدوائي — على مرحلتين متكاملتين لتجنّب انسداد المسام وتحقيق أعلى كفاءة تنقية:
+          </p>
+          <p class="prose">
+            تعتمد المرحلة الأولى على المسحوق الجيوبوليميري لادمصاص وتثبيت جانب كبير من الحمل العضوي الملوّث، تليها المرحلة الثانية بالترشيح المباشر عبر القرص الغشائي الجيوبوليميري لحجز ما تبقى من الملوثات العضوية والتلوث البكتيري.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="اختيار المضاف الصناعي للغشاء الجيوبوليميري">
+            <button type="button" class="btn-secondary mode-chip" data-mem="base" aria-pressed="true" onclick="setMembraneMode('base')">غضار مكلس أساسي</button>
+            <button type="button" class="btn-secondary mode-chip" data-mem="chamotte" aria-pressed="false" onclick="setMembraneMode('chamotte')">مدعّم بالشاموت</button>
+            <button type="button" class="btn-secondary mode-chip" data-mem="ceramic" aria-pressed="false" onclick="setMembraneMode('ceramic')">مدعّم بنفايات السيراميك</button>
+            <button type="button" class="btn-secondary mode-chip" data-mem="glass" aria-pressed="false" onclick="setMembraneMode('glass')">مدعّم بنفايات الزجاج</button>
+          </div>
+
+          <!-- Qualitative bars (NO numbers / NO percentages) -->
+          <div class="meter-list" aria-live="polite">
+            <div class="meter-row">
+              <span>إغلاق الفجوات وتنظيم المسام</span>
+              <div class="meter-track"><div class="meter-fill" id="mem-bar-pore" style="width: 45%;"></div></div>
+              <strong id="mem-lbl-pore">مسامية مفتوحة</strong>
+            </div>
+            <div class="meter-row">
+              <span>المتانة الميكانيكية للغشاء</span>
+              <div class="meter-track"><div class="meter-fill pine" id="mem-bar-strength" style="width: 35%;"></div></div>
+              <strong id="mem-lbl-strength">متانة أساسية</strong>
+            </div>
+            <div class="meter-row">
+              <span>انتقائية حجز الملوثات العضوية</span>
+              <div class="meter-track"><div class="meter-fill gold" id="mem-bar-removal" style="width: 72%;"></div></div>
+              <strong id="mem-lbl-removal">كفاءة جيدة</strong>
+            </div>
+          </div>
+          <p class="caption" id="mem-note" style="margin-top: var(--space-sm);">
+            الغضار المكلس منفرداً يوفر تدفقاً مائياً مرتفعاً ومسامية مفتوحة واسعة؛ وبإضافة الشاموت أو السيراميك أو الزجاج بنسب موزونة يتقلّص القطر المسامي وترتفع المتانة الميكانيكية وكفاءة إزالة الحمل العضوي والبكتيري.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="detail-panel-head">
+            <strong style="font-size: 0.95rem;">مخطط المعالجة ثنائية المرحلة: ادمصاص بالمسحوق ثم ترشيح غشائي</strong>
+            <span class="tag-chip">مياه الصرف الدوائي والصناعي</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="membrane-svg" viewBox="0 0 640 350" role="img" aria-label="مخطط علمي ثنائي المرحلة لادمصاص الملوثات العضوية بالمسحوق الجيوبوليميري ثم الترشيح عبر القرص الغشائي">
+              <rect width="640" height="350" fill="var(--background)"/>
+
+              <!-- Stage 1: Adsorption by Geopolymer Powder (Right side in RTL) -->
+              <rect x="370" y="28" width="245" height="292" rx="6" fill="var(--water-raw-bg)" stroke="var(--water-raw)" stroke-width="1.8"/>
+              <text x="492" y="54" text-anchor="middle" fill="var(--on-surface)" font-size="13.5" font-weight="700">المرحلة ١: الادمصاص السطحي</text>
+              <text x="492" y="74" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">مسحوق الغشاء الجيوبوليميري</text>
+
+              <!-- Contaminated water + organic molecules + adsorbent powder particles -->
+              <circle cx="430" cy="130" r="14" fill="var(--clay-deep)"/>
+              <circle cx="535" cy="145" r="16" fill="var(--clay-deep)"/>
+              <circle cx="482" cy="215" r="15" fill="var(--clay-deep)"/>
+              <circle cx="425" cy="255" r="13" fill="var(--clay-deep)"/>
+              <circle cx="555" cy="245" r="14" fill="var(--clay-deep)"/>
+
+              <!-- Adsorbed dark pollutant dots attached to powder -->
+              <circle cx="418" cy="120" r="4.5" fill="var(--data-4)"/>
+              <circle cx="442" cy="138" r="4.5" fill="var(--data-4)"/>
+              <circle cx="520" cy="140" r="5" fill="var(--data-4)"/>
+              <circle cx="548" cy="155" r="4.5" fill="var(--data-4)"/>
+              <circle cx="470" cy="205" r="5" fill="var(--data-4)"/>
+              <circle cx="496" cy="222" r="4.5" fill="var(--data-4)"/>
+              <circle cx="436" cy="248" r="4.5" fill="var(--data-4)"/>
+
+              <rect x="388" y="282" width="208" height="26" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+              <text x="492" y="299" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="600">التقاط أولي للملوثات ومنع انسداد الغشاء</text>
+
+              <!-- Flow Arrow Stage 1 -> Stage 2 -->
+              <line x1="364" y1="175" x2="320" y2="175" stroke="var(--secondary)" stroke-width="3"/>
+              <polygon points="312,175 324,169 324,181" fill="var(--secondary)"/>
+
+              <!-- Stage 2: Membrane Filtration Unit (Left side in RTL) -->
+              <rect x="25" y="28" width="280" height="292" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"/>
+              <text x="165" y="54" text-anchor="middle" fill="var(--secondary)" font-size="13.5" font-weight="700">المرحلة ٢: الترشيح الغشائي</text>
+              <text id="mem-svg-subtitle" x="165" y="74" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">غشاء الغضار المكلس الأساسي</text>
+
+              <!-- Pre-filtered feed layer above disk -->
+              <rect x="42" y="88" width="246" height="62" rx="4" fill="var(--water-raw-bg)" opacity="0.65"/>
+              <!-- Remaining organic & bacterial pollutants rejected at top face -->
+              <ellipse cx="95" cy="136" rx="10" ry="5" fill="var(--data-4)"/>
+              <circle cx="155" cy="134" r="6" fill="var(--data-4)"/>
+              <ellipse cx="220" cy="138" rx="11" ry="5" fill="var(--data-4)"/>
+              <text x="165" y="114" text-anchor="middle" fill="var(--data-4)" font-size="11" font-weight="700">حجز الملوثات العضوية والبكتيريا على السطح</text>
+
+              <!-- Porous Geopolymer Membrane Disk -->
+              <rect id="mem-disk-rect" x="42" y="152" width="246" height="58" rx="3" fill="var(--clay-light)" stroke="var(--clay-deep)" stroke-width="2"/>
+              <!-- Pore channels through membrane (adjusted dynamically via JS) -->
+              <g id="mem-pore-channels" fill="var(--water-clean-bg)" stroke="var(--secondary)" stroke-width="1">
+                <rect x="70" y="152" width="14" height="58"/>
+                <rect x="122" y="152" width="14" height="58"/>
+                <rect x="174" y="152" width="14" height="58"/>
+                <rect x="226" y="152" width="14" height="58"/>
+              </g>
+              <!-- Additive reinforcement particles inside membrane -->
+              <g id="mem-additives" opacity="0">
+                <polygon points="94,164 108,160 112,176 96,178" fill="var(--chamotte-deep)"/>
+                <polygon points="146,182 162,178 164,196 148,198" fill="var(--chamotte-deep)"/>
+                <polygon points="198,164 214,162 216,178 200,180" fill="var(--chamotte-deep)"/>
+                <polygon points="248,182 264,178 266,196 250,198" fill="var(--chamotte-deep)"/>
+              </g>
+
+              <!-- Purified Permeate below disk -->
+              <rect x="42" y="212" width="246" height="92" rx="4" fill="var(--water-clean-bg)" stroke="var(--water-clean)" stroke-width="1.2"/>
+              <path d="M 77 214 L 77 244 M 129 214 L 129 244 M 181 214 L 181 244 M 233 214 L 233 244" stroke="var(--water-clean)" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <text x="165" y="272" text-anchor="middle" fill="var(--water-clean)" font-size="13" font-weight="700">مياه معالجة صافية</text>
+              <text x="165" y="292" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">انخفاض ملموس في الحمل العضوي والتلوث الجرثومي</text>
+            </svg>
+          </div>
+          <p class="caption" style="margin: var(--space-sm) 0 0 0;">
+            شكل توضيحي: يتيح الدمج بين الامتزاز بمسحوق الجيوبوليمير والترشيح عبر القرص الغشائي حماية المسام من الانسداد السريع وتحسين جودة المياه الخارجة.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 04: COMPONENT-TO-PRODUCT SYNERGY EXPLORER -->
+  <section id="sec-synergy" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">04 · مصفوفة الترابط</span>
+        <span class="dossier-meta">العلاقة السببية بين الخامات الأولية والكيمياء المنشطة والمنتج النهائي</span>
+      </div>
+      <span class="dossier-meta">مستكشف تصميم الصياغة الهندسية</span>
+    </div>
+
+    <h2 class="section-title">كيف يوجّه اختيار المكونات خصائص المنتج النهائي؟</h2>
+    <p class="prose">
+      اختر المسار التطبيقي المستهدف لاستعراض الترابط العلمي بين المواد الأولية، ودور كل مكون داخل المحلول القلوي المنشط، والخصائص الحاكمة للأداء النهائي:
+    </p>
+
+    <div class="synergy-grid" role="group" aria-label="اختر المسار التطبيقي لاستعراض الترابط">
+      <button type="button" class="synergy-card" data-track="insulation" aria-pressed="true" onclick="selectSynergyTrack('insulation')">
+        <span class="index-num">المسار 01</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">منظومة العزل الحراري الخفيف</h3>
+        <p class="caption" style="margin: 0;">مخلفات الهدم + الآجر الغضاري + الرمل السيليسي + عامل إرغاء</p>
+      </button>
+      <button type="button" class="synergy-card" data-track="concrete" aria-pressed="false" onclick="selectSynergyTrack('concrete')">
+        <span class="index-num">المسار 02</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">منظومة الخرسانة الإنشائية المدعّمة</h3>
+        <p class="caption" style="margin: 0;">الرماد المتطاير + الغضار المكلس + نفايات الزجاج + السيليكا النانوية</p>
+      </button>
+      <button type="button" class="synergy-card" data-track="membrane" aria-pressed="false" onclick="selectSynergyTrack('membrane')">
+        <span class="index-num">المسار 03</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">منظومة الأغشية وتنقية المياه</h3>
+        <p class="caption" style="margin: 0;">الغضار المكلس + الشاموت / السيراميك / الزجاج</p>
+      </button>
+    </div>
+
+    <div class="figure-card" style="padding: 0; overflow-x: auto;">
+      <table class="matrix-table" aria-live="polite">
+        <thead>
+          <tr>
+            <th style="width: 24%;">المكوّن الأساسي أو المضاف</th>
+            <th style="width: 38%;">الدور الكيميائي والبنيوي في التفاعل</th>
+            <th style="width: 38%;">الأثر المباشر على المنتج النهائي</th>
+          </tr>
+        </thead>
+        <tbody id="synergy-tbody">
+          <!-- Populated cleanly via JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 05: READINESS, PEER-REVIEWED FOUNDATIONS & PARTNERSHIPS -->
+  <section id="sec-readiness" class="reveal">
+    <div class="dossier-bar">
+      <div class="dossier-bar-group">
+        <span class="dossier-pill">05 · الجاهزية والشراكات</span>
+        <span class="dossier-meta">المسار الواقعي للتطوير والتوسع الصناعي</span>
+      </div>
+      <span class="dossier-meta">أبحاث محكّمة · نماذج مخبرية · خط إنتاج تجريبي</span>
+    </div>
+
+    <h2 class="section-title">الجاهزية الحالية والتوجّه نحو تأسيس خط إنتاج تجريبي عبر الشراكات</h2>
+    <p class="prose">
+      يستند المشروع إلى رصيد أكاديمي موثّق من الأبحاث العلمية المحكّمة والنماذج المخبرية المُثبتة في مختبرات جامعة حلب، مع وضوح كامل لمتطلبات الانتقال المرحلي من النطاق المخبري إلى التشغيل التجريبي المتدرّج بالشراكة مع القطاع الصناعي والمؤسسات البحثية.
+    </p>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-step">
+        <span class="status-badge status-done">منجز ومُوثّق</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">التوصيف والأبحاث المحكّمة</h3>
+        <p class="caption" style="margin: 0;">دراسة الخامات السورية (الغضار، الرمل، مخلفات الهدم، الرماد، الزجاج، السيراميك، الشاموت) ونشر أبحاث محكّمة في دوريات علمية دولية.</p>
+      </div>
+      <div class="roadmap-step is-current">
+        <span class="status-badge status-current">المرحلة الحالية</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">نماذج مخبرية مُثبتة</h3>
+        <p class="caption" style="margin: 0;">تحضير وتوصيف نماذج وظيفية ناجحة للعوازل الحرارية والخرسانة المدعّمة وأغشية معالجة المياه في مختبرات جامعة حلب.</p>
+      </div>
+      <div class="roadmap-step is-next">
+        <span class="status-badge status-next">التوجّه المباشر</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">تأسيس خط إنتاج تجريبي</h3>
+        <p class="caption" style="margin: 0;">بناء وحدة إنتاج تجريبية (<bdi dir="ltr" class="ltr-code">Pilot Scale</bdi>) عبر شراكات صناعية وأكاديمية لاختبار ثبات الخلطات والمطابقة القياسية.</p>
+      </div>
+      <div class="roadmap-step">
+        <span class="status-badge status-future">المرحلة اللاحقة</span>
+        <h3 style="margin: var(--space-xs) 0; font-size: 1.05rem;">التكامل الميداني المستدام</h3>
+        <p class="caption" style="margin: 0;">إتاحة المنتجات لقطاعات البناء وإعادة الإعمار والمصانع الدوائية والكيماوية والهيئات البلدية والبيئية.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead" style="margin-bottom: var(--space-md);">الركائز البحثية المحكّمة للمشروع</h3>
+    <div class="pub-grid" style="margin-bottom: var(--space-2xl);">
+      <article class="pub-card">
+        <span class="tag-chip slate">مجال العوازل الحرارية</span>
+        <h4>العوازل الحرارية الجيوبوليميرية من مخلفات الهدم والبناء والرمل السيليسي</h4>
+        <p>دراسة تأثير النسب المولية للأكاسيد والإرغاء بمسحوق الألمنيوم على المسامية الظاهرية والكثافة والأداء الحراري والميكانيكي المتوازن.</p>
+      </article>
+      <article class="pub-card">
+        <span class="tag-chip pine">مجال تنقية المياه</span>
+        <h4>الأغشية الجيوبوليميرية من الغضار السوري والمخلفات الصناعية لمعالجة مياه الصرف الدوائي</h4>
+        <p>تحضير أغشية من الغضار المكلس المدعّم بالشاموت أو السيراميك أو الزجاج وتطبيقها عبر الادمصاص والترشيح ثنائي المرحلة.</p>
+      </article>
+      <article class="pub-card">
+        <span class="tag-chip">مجال الخرسانة النانوية</span>
+        <h4>الخرسانة الجيوبوليميرية من الرماد المتطاير ونفايات الزجاج والمدعّمة بالسيليكا النانوية</h4>
+        <p>تحضير السيليكا النانوية بطريقة <bdi dir="ltr" class="ltr-code">Sol-Gel</bdi> وتوصيفها بمجهر القوة الذرية (<bdi dir="ltr" class="ltr-code">AFM</bdi>) ودمجها لتعزيز الترابط ومقاومة الخرسانة.</p>
+      </article>
+      <article class="pub-card">
+        <span class="tag-chip slate">مجال توصيف الخامات المحلية</span>
+        <h4>تثمين الخامات المعدنية السورية في الأغشية الخزفية والمواد النانوية</h4>
+        <p>سلسلة أبحاث منشورة حول استخلاص السيليكا النقية من الغضار والرمل السوري، ومعالجة الزيوليت والبازلت والدولوميت لتنقية المياه.</p>
+      </article>
+    </div>
+
+    <!-- CONTACT & PARTNERSHIPS -->
+    <div class="contact-layout">
+      <div class="figure-card">
+        <span class="dossier-pill" style="margin-bottom: var(--space-sm);">دعوة مفتوحة للشراكة الصناعية والأكاديمية</span>
+        <h3 class="section-title" style="font-size: 1.55rem;">آفاق التعاون في قمة <bdi dir="ltr" class="ltr-code">S³ 2026</bdi> وما بعدها</h3>
+        <p class="prose">
+          يرحّب الفريق البحثي بالتواصل المباشر مع الشركاء الصناعيين، ومؤسسات التمويل التطبيقي، والمخابر الأكاديمية، والجهات المعنية بإعادة الإعمار ومعالجة المياه الصناعية؛ بهدف نقل هذه التقنيات من المختبر إلى خط الإنتاج التجريبي وتوطين تصنيع المواد الجيوبوليميرية محلياً.
+        </p>
+        <div class="qual-strip">
+          <div class="qual-box">
+            <span class="q-label">الشركاء الصناعيون والمصانع</span>
+            <span class="q-val">تأسيس خط تجريبي للعوازل والخرسانة أو وحدات معالجة الصرف الدوائي والصناعي.</span>
+          </div>
+          <div class="qual-box">
+            <span class="q-label">الشركاء الأكاديميون والجهات المعنية</span>
+            <span class="q-val">برامج بحثية مشتركة، توثيق المواصفات القياسية، وتطبيقات البناء المستدام.</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside-box" aria-label="بيانات التواصل المباشر">
+        <span class="meta-key">التواصل المباشر مع الباحث</span>
+        <h3 class="section-title" style="font-size: 1.4rem; margin-top: var(--space-xs);">د. عبد الرزاق حمال</h3>
+        <p class="caption" style="margin: 0 0 var(--space-md) 0;">جامعة حلب — كلية الهندسة الكهربائية والإلكترونية · حلب، سوريا</p>
+
+        <div class="contact-row">
+          <div>
+            <span class="meta-key" style="display: block;">البريد الإلكتروني الشخصي</span>
+            <span class="meta-val ltr-code" dir="ltr">hammal1986@gmail.com</span>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyText('hammal1986@gmail.com', 'البريد الشخصي')">نسخ</button>
+        </div>
+
+        <div class="contact-row">
+          <div>
+            <span class="meta-key" style="display: block;">البريد الجامعي الرسمي</span>
+            <span class="meta-val ltr-code" dir="ltr">ab.hammal@alepuniv.edu.sy</span>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyText('ab.hammal@alepuniv.edu.sy', 'البريد الجامعي')">نسخ</button>
+        </div>
+
+        <div class="contact-row">
+          <div>
+            <span class="meta-key" style="display: block;">الهاتف / واتساب</span>
+            <span class="meta-val ltr-code" dir="ltr">00963-940957320</span>
+          </div>
+          <button type="button" class="btn-secondary" onclick="copyText('00963-940957320', 'رقم الهاتف')">نسخ</button>
+        </div>
+
+        <div class="contact-row">
+          <div>
+            <span class="meta-key" style="display: block;">المعرفات الأكاديمية</span>
+            <span class="meta-val"><bdi dir="ltr" class="ltr-code">ORCID: 0000-0003-1828-1376</bdi> · <bdi dir="ltr" class="ltr-code">ResearchGate: Abdulrazzaq Hammal</bdi></span>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn-primary" onclick="copyFullCard()">نسخ بطاقة التواصل كاملة</button>
+          <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER / SOURCES ATTRIBUTION -->
+  <footer style="border-top: var(--section-rule); padding-top: var(--space-md); margin-top: var(--space-md);">
+    <p class="caption" style="margin: 0;">
+      المصادر العلمية المرجعية: أبحاث الدكتور عبد الرزاق حمال وزملائه المنشورة والمقبولة للنشر في مجال العوازل الحرارية الجيوبوليميرية، وأغشية تنقية المياه الصيدلانية (<bdi dir="ltr" class="ltr-code">BMC Research Notes</bdi>)، والخرسانة الجيوبوليميرية المدعّمة بالسيليكا النانوية ونفايات الزجاج (مجلة جامعة طرطوس للعلوم الهندسية)، والسيرة العلمية والأكاديمية في جامعة حلب — ملف مشاركة قمة <bdi dir="ltr" class="ltr-code">S³ 2026</bdi>.
+    </p>
+  </footer>
+
+</main>
+
+<script>
+const MATERIALS_DATA = {
+  clay: {
+    code: `RAW · 01`,
+    category: `خامة طبيعية منشّطة حرارياً`,
+    title: `الغضار السوري والغضار المكلس`,
+    desc: `يمتلك الغضار الخام بنية ألومينوسيليكاتية طبقية غنية بثنائي أكسيد السيليسيوم وأكسيد الألمنيوم. عبر التكليس الحراري المعتدل، تتفكك المجموعات الهيدروكسيلية (Al–OH) وتتحوّل البنية البلورية الكاولينيتية إلى طور «الغضار المكلس» اللابلوري عالي الفعالية، مما يضاعف قابليته للانحلال في الوسط القلوي وتكوين شبكة الجيوبوليمير.`,
+    oxides: [
+      { label: `SiO₂ بنية سيليكاتية رئيسية`, cls: `slate` },
+      { label: `Al₂O₃ مصدر الألومينات الرباعية`, cls: `slate` },
+      { label: `طور لابلوري نشط بعد التكليس`, cls: `pine` }
+    ],
+    products: [
+      { name: `الارتباط مع أغشية تنقية المياه`, text: `يمثل الغضار المكلس المصفوفة الأساسية للغشاء الجيوبوليميري، ويوفر شبكة مسامية متجانسة وقابلة للتعديل بالمخلفات الخزفية والشاموت.` },
+      { name: `الارتباط مع الخرسانة والعوازل`, text: `يرفع توازن السيليكا والألومينا في الخلطات الهندسية، ويمنح استقراراً حرارياً ومقاومة كيميائية عالية للشبكة الرابطة.` }
+    ]
+  },
+  flyash: {
+    code: `IND · 02`,
+    category: `نواتج احتراق صناعية دقيقة`,
+    title: `الرماد المتطاير (الصنف السيليكاتي-الألوميني)`,
+    desc: `يتكوّن الرماد المتطاير من حبيبات كروية دقيقة جداً ذات سطح نوعي مرتفع وبنية زجاجية غنية بثنائي أكسيد السيليسيوم وأكسيد الألمنيوم وأكاسيد الحديد والكالسيوم، إلى جانب أطوار الكوارتز والمولييت والهيماتيت. تتيح نعومته الكروية استخدامه مباشرة في التحضير دون الحاجة إلى طحن إضافي.`,
+    oxides: [
+      { label: `SiO₂ + Al₂O₃ + Fe₂O₃ مصفوفة بوزولانية`, cls: `slate` },
+      { label: `أطوار كوارتز ومولييت وهيماتيت`, cls: `` },
+      { label: `حبيبات كروية تحسّن قابلية التشغيل`, cls: `pine` }
+    ],
+    products: [
+      { name: `الارتباط مع الخرسانة الجيوبوليميرية`, text: `يشكل المادة الرابطة الأولية في الخرسانة الجيوبوليميرية عند تنشيطه بهيدروكسيد الصوديوم وسيليكات الصوديوم.` },
+      { name: `التكامل مع نفايات الزجاج والسيليكا النانوية`, text: `تتفاعل حبيباته مع السيليكات الذوابة الناتجة عن الزجاج والسيليكا النانوية لبناء شبكة متراصة تتفوّق متانتها على الإسمنت التقليدي.` }
+    ]
+  },
+  slag: {
+    code: `IND · 03`,
+    category: `مخلفات صناعية معدنية زجاجية`,
+    title: `خبث الأفران العالي`,
+    desc: `مادة ثانوية ناتجة عن الصناعات المعدنية وتتميّز بتركيب زجاجي تفاعلي غني بالكالسيوم والسيليكا والألومينا. يسهم إدخال خبث الأفران في المنظومات الجيوبوليميرية في توليد هلام سيليكات الكالسيوم والألومنيوم المهدرج جنباً إلى جنب مع هلام الصوديوم الألومينوسيليكاتي.`,
+    oxides: [
+      { label: `CaO مصدر كالسيومي نشط`, cls: `pine` },
+      { label: `SiO₂ و Al₂O₃ في طور زجاجي`, cls: `slate` },
+      { label: `تصلّب مبكر وترابط مزدوج`, cls: `` }
+    ],
+    products: [
+      { name: `الارتباط مع الخرسانة الجيوبوليميرية المتينة`, text: `يسرّع اكتساب المتانة في الأعمار المبكرة ويزيد كثافة الشبكة الرابطة ومقاومتها للتشقق والتآكل.` },
+      { name: `الارتباط مع تطبيقات الترميم والبناء القاسي`, text: `يعزّز الالتصاق القوي مع الأسطح القائمة والمقاومة في البيئات الرطبة أو العدوانية.` }
+    ]
+  },
+  glass: {
+    code: `WST · 04`,
+    category: `مخلفات زجاجية وخزفية مطحونة`,
+    title: `نفايات الزجاج والسيراميك`,
+    desc: `تحتوي نفايات الزجاج المطحونة على بنية شبكية لا متبلورة عالية الغنى بثنائي أكسيد السيليسيوم مع أكاسيد الصوديوم والكالسيوم، بينما توفر نفايات السيراميك السكنية مزيجاً سيليكاتياً-ألومينياً مقسّى حرارياً. تتحرر منهما سيليكات منحلة داخل المحلول القلوي المنشط فتعمل على تقوية الروابط البينية وإغلاق الفراغات.`,
+    oxides: [
+      { label: `SiO₂ لابلوري سريع الذوبان قلوياً`, cls: `slate` },
+      { label: `تعزيز الترابط البيني وإغلاق المسام`, cls: `pine` },
+      { label: `توازن الجرعة يمنع بقاء حبيبات حرة`, cls: `` }
+    ],
+    products: [
+      { name: `الارتباط مع الخرسانة الجيوبوليميرية`, text: `ترفع الإضافة الموزونة لنفايات الزجاج مقاومة الانضغاط عبر زيادة السيليكات الذوابة الرابطة، بينما يؤدي الإفراط إلى بقاء حبيبات غير مرتبطة.` },
+      { name: `الارتباط مع أغشية تنقية المياه`, text: `تعمل نفايات الزجاج والسيراميك على تقليص القطر المسامي للغشاء ورفع صلابته الميكانيكية وكفاءته في حجز الملوثات.` }
+    ]
+  },
+  chamotte: {
+    code: `CDW · 05`,
+    category: `مخلفات أفران حرارية وهدم عمراني`,
+    title: `الأحجار الحرارية (الشاموت) ومخلفات الهدم`,
+    desc: `تُستخلص مخلفات الشاموت من بطانة أفران الإسمنت المتآكلة، وتُجمع مخلفات الآجر الغضاري الأحمر والركام السيليسي-الكلسي من مواقع الهدم. وتمتاز هذه المواد بكونها مكلسة مسبقاً أثناء تصنيعها الأصلي، مما يلغي الحاجة إلى إعادة معالجتها حرارياً ويختصر استهلاك الطاقة.`,
+    oxides: [
+      { label: `شاموت وآجر غضاري: SiO₂ + Al₂O₃ نشطة`, cls: `slate` },
+      { label: `ركام هدم: CaCO₃ / CaO + سيليكا`, cls: `pine` },
+      { label: `مواد مكلسة مسبقاً عالية الجدوى`, cls: `` }
+    ],
+    products: [
+      { name: `الارتباط مع العوازل الحرارية الجيوبوليميرية`, text: `يشكل الآجر الغضاري والركام السيليسي-الكلسي الهيكل الأساسي للمعاجين العازلة قبل إرغائها بمسحوق الألمنيوم.` },
+      { name: `الارتباط مع أغشية تنقية المياه`, text: `تضاعف إضافة الشاموت المتانة الميكانيكية للغشاء الجيوبوليميري وتنظم بنيته المسامية لإزالة عالية للحمل العضوي.` }
+    ]
+  },
+  nanosilica: {
+    code: `NANO · 06`,
+    category: `معدّلات بنيوية فائقة النعومة`,
+    title: `الرمل السيليسي والسيليكا النانوية المحضّرة`,
+    desc: `يوفر الرمل السيليسي النقي البنية الحبيبية الخاملة الداعمة للاستقرار الحجمي، بينما تُحضّر السيليكا النانوية مخبرياً بطريقة الهلام-السائل (Sol-Gel) من سيليكات الصوديوم لتشكيل بنى نانوية متجانسة ونقية ذات مساحة سطحية فائقة التفاعل.`,
+    oxides: [
+      { label: `SiO₂ نقية ببنية نانوية (Sol-Gel)`, cls: `slate` },
+      { label: `سطح نوعي فائق وتفاعل سريع`, cls: `pine` },
+      { label: `رمل سيليسي متدرج للتوازن الحجمي`, cls: `` }
+    ],
+    products: [
+      { name: `الارتباط مع الخرسانة الجيوبوليميرية المتقدمة`, text: `تتفاعل السيليكا النانوية بسرعة مع المحلول القلوي لتملأ الفراغات المجهرية وتبني ترابطاً فائقاً يتفوق على الخرسانة الإسمنتية.` },
+      { name: `الارتباط مع العوازل الحرارية`, text: `يضبط الرمل السيليسي المطحون نسبة السيليكا إلى الألومينا في المصفوفة الحاملة للمسام الهوائية.` }
+    ]
+  }
+};
+
+const REACTION_STEPS = [
+  {
+    badge: `المرحلة الأولى من أصل أربع`,
+    title: `الانحلال القلوي وكسر الروابط السطحية`,
+    banner: `المرحلة ١: مهاجمة المحلول القلوي المنشط للسطوح السيليكاتية والألومينية وكسر روابط Si–O و Al–O`,
+    desc: `عند مزج الخامات الغنية بالسيليكا والألومينا (مثل الغضار المكلس أو الرماد المتطاير أو مخلفات الآجر الغضاري) مع المحلول القلوي المنشط، تهاجم أيونات الهيدروكسيل (OH⁻) الروابط التساهمية Si–O–Si و Si–O–Al في الطور اللابلوري، محررةً مركبات ذائبة تمهّد لتكوين الطور الهلامي.`,
+    control: `توافر الطور اللابلوري الفعّال ونعومة الطحن وتوازن المحلول القلوي المنشط.`
+  },
+  {
+    badge: `المرحلة الثانية من أصل أربع`,
+    title: `تحرير المونومرات رباعية السطوح`,
+    banner: `المرحلة ٢: تشكّل وحدات رباعية السطوح من السيليكات [SiO₄] والألومينات [AlO₄]⁻ في الوسط القلوي`,
+    desc: `تعيد الذرات المنحلة ترتيب نفسها هندسياً على هيئة رباعيات سطوح سيليكاتية [SiO₄] وألوميناتية [AlO₄]⁻. ونظراً لأن أيون الألمنيوم يحمل شحنة سالبة صافية في التنسيق الرباعي، تنجذب أيونات الصوديوم الموجبة (Na⁺) من المنشط القلوي لموازنة الشحنة كهربائياً.`,
+    control: `النسبة المولية بين السيليكا والألومينا ونوع الكاتيونات الموازنة للشحنة.`
+  },
+  {
+    badge: `المرحلة الثالثة من أصل أربع`,
+    title: `التكثيف المتعدد وبناء الجسور الأكسجينية`,
+    banner: `المرحلة ٣: تشارك ذرات الأكسجين بين الوحدات الرباعية لتكوين سلاسل وأوليغومرات –Si–O–Al–O–`,
+    desc: `مع بلوغ المحلول حالة التشبّع الفائق، تبدأ المونومرات رباعية السطوح بالارتباط عبر مشاركة ذرات الأكسجين وتطرد جزيئات الماء، مكونةً أوليغومرات وسلاسل متشابكة من جسور السيليكون والأكسجين والألمنيوم عند درجات معالجة معتدلة دون أفران حرق.`,
+    control: `درجة حرارة المعالجة اللطيفة ونسبة السائل المنشط إلى المواد الصلبة.`
+  },
+  {
+    badge: `المرحلة الرابعة من أصل أربع`,
+    title: `اكتمال الشبكة ثلاثية الأبعاد والأطوار الهلامية`,
+    banner: `المرحلة ٤: تبلور البنية ثلاثية الأبعاد وتشكّل هلام N-A-S-H و/أو C-A-S-H حسب نوع الخامة`,
+    desc: `تتكثف السلاسل في شبكة ألومينوسيليكاتية ثلاثية الأبعاد متصلة: يسود هلام N-A-S-H في الأنظمة منخفضة الكالسيوم ليمنح مقاومة حرارية وكيميائية فائقة، بينما يتكامل هلام C-A-S-H عند وجود خبث الأفران أو مخلفات الهدم الكلسية، وتُوجَّه المسامية أو التعبئة النانوية حسب التطبيق.`,
+    control: `إضافة عوامل الإرغاء أو السيليكا النانوية أو المخلفات الخزفية لتخصيص المنتج.`
+  }
+];
+
+const SYNERGY_TRACKS = {
+  insulation: [
+    {
+      comp: `مخلفات الآجر الغضاري الأحمر (مكلس مسبقاً)`,
+      role: `يزوّد المنظومة بالسيليكا والألومينا اللازمتين لبناء جدران الشبكة الألومينوسيليكاتية دون طاقة حرق إضافية.`,
+      effect: `يكوّن الهيكل الصلب الحامل للمسام ويضمن استقرار الجدران الخلوية أثناء التمدد الغازي.`
+    },
+    {
+      comp: `ركام الهدم الكلسي-السيليسي والرمل السيليسي`,
+      role: `يضبط النسب المولية بين الكالسيوم والسيليكا والألومينا ويسهم في تكوين هلام مزدوج داعم للتصلّب.`,
+      effect: `يعادل بين المقاومة الميكانيكية الخفيفة والانكماش المحدود عند التصلّب.`
+    },
+    {
+      comp: `مسحوق الألمنيوم ومعدّل الريولوجيا (التيلوز)`,
+      role: `يتفاعل الألمنيوم مع الوسط القلوي مولّداً غاز الهيدروجين، بينما ينظم التيلوز لزوجة العجينة لاحتجاز الفقاعات.`,
+      effect: `ينتج بنية مسامية متجانسة مليئة بجيوب الهواء الساكن تخفّض التوصيل الحراري بفعالية عالية.`
+    }
+  ],
+  concrete: [
+    {
+      comp: `الرماد المتطاير الصنف F والغضار المكلس`,
+      role: `حبيبات غنية بالسيليكا والألومينا اللابلورية تنحل قلوياً لتشكيل المصفوفة الرابطة الأولية.`,
+      effect: `تمنح الخرسانة بنية جيوبوليميرية مستقرة حرارياً ومقاومة للأحماض والأملاح مقارنة بالإسمنت العادي.`
+    },
+    {
+      comp: `نفايات الزجاج المطحونة (بجرعة موزونة)`,
+      role: `تتحرر من شبكتها الزجاجية سيليكات ذوابة إضافية توثق الروابط بين مكونات الخلطة.`,
+      effect: `ترفع المتانة الانضغاطية حتى حد التوازن؛ وتفقد أثرها الإيجابي عند الإفراط بسبب بقاء حبيبات غير مرتبطة.`
+    },
+    {
+      comp: `جسيمات السيليكا النانوية (Sol-Gel)`,
+      role: `تفاعلية سطحية فائقة تسرّع تكثيف الهلام السيليكاتي وتملأ الفجوات المجهرية بين الحبيبات.`,
+      effect: `تُكسب الخرسانة تراصاً نانوياً وتفوّقاً واضحاً في المتانة المبكرة وطويلة الأمد.`
+    }
+  ],
+  membrane: [
+    {
+      comp: `الغضار السوري المكلس`,
+      role: `يمثل القاعدة الألومينوسيليكاتية النشطة التي تكوّن القرص الغشائي والمسحوق الممتز على حد سواء.`,
+      effect: `يوفر شبكة مسامية طبيعية ومواقع سطحية قادرة على تثبيت الملوثات العضوية.`
+    },
+    {
+      comp: `مخلفات الشاموت ونفايات السيراميك`,
+      role: `تمدّ المصفوفة بسيليكا وألومينا إضافيتين تتفاعلان مع المنشط القلوي وتغلقان الفجوات الواسعة.`,
+      effect: `ترفع المتانة الميكانيكية للغشاء بوضوح، وتنظم الأقطار المسامية لتعزيز حجز الملوثات والبكتيريا.`
+    },
+    {
+      comp: `نفايات الزجاج (بجرعة محددة)`,
+      role: `تنتج سيليكات ذوابة تسدّ المسام المفرطة ضمن المدى المتوازن، وتفتح فراغات إضافية عند تجاوزه.`,
+      effect: `توازن بين التدفق المائي المقبول والقدرة الترشيحية العالية في معالجة مياه الصرف الدوائي.`
+    }
+  ]
+};
+
+let currentReactionStep = 0;
+
+function selectMaterial(key) {
+  const data = MATERIALS_DATA[key];
+  if (!data) return;
+
+  const buttons = document.querySelectorAll('.specimen-btn');
+  buttons.forEach(function (btn) {
+    const isMatch = btn.getAttribute('data-material') === key;
+    btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+  });
+
+  const catEl = document.getElementById('mat-category');
+  const codeEl = document.getElementById('mat-code');
+  const titleEl = document.getElementById('mat-title');
+  const descEl = document.getElementById('mat-desc');
+  const oxidesEl = document.getElementById('mat-oxides');
+  const productsEl = document.getElementById('mat-products');
+
+  if (catEl) catEl.textContent = data.category;
+  if (codeEl) codeEl.textContent = data.code;
+  if (titleEl) titleEl.textContent = data.title;
+  if (descEl) descEl.textContent = data.desc;
+
+  if (oxidesEl) {
+    oxidesEl.innerHTML = data.oxides.map(function (ox) {
+      return `<span class="tag-chip ${ox.cls}">${ox.label}</span>`;
+    }).join('');
+  }
+
+  if (productsEl) {
+    productsEl.innerHTML = data.products.map(function (pr) {
+      return `<div class="product-link-item"><strong>${pr.name}</strong><span>${pr.text}</span></div>`;
+    }).join('');
+  }
+}
+
+function selectReactionStep(idx) {
+  if (idx < 0 || idx >= REACTION_STEPS.length) return;
+  currentReactionStep = idx;
+  const step = REACTION_STEPS[idx];
+
+  const tabs = document.querySelectorAll('.step-tab');
+  tabs.forEach(function (tab) {
+    const tIdx = parseInt(tab.getAttribute('data-step'), 10);
+    tab.setAttribute('aria-selected', tIdx === idx ? 'true' : 'false');
+  });
+
+  const badgeEl = document.getElementById('rx-step-badge');
+  const titleEl = document.getElementById('rx-step-title');
+  const descEl = document.getElementById('rx-step-desc');
+  const ctrlEl = document.getElementById('rx-step-control');
+  const bannerEl = document.getElementById('rx-banner-text');
+
+  if (badgeEl) badgeEl.textContent = step.badge;
+  if (titleEl) titleEl.textContent = step.title;
+  if (descEl) descEl.textContent = step.desc;
+  if (ctrlEl) ctrlEl.textContent = step.control;
+  if (bannerEl) bannerEl.textContent = step.banner;
+
+  for (let i = 0; i < 4; i++) {
+    const g = document.getElementById('rx-stage-' + i);
+    if (g) {
+      g.setAttribute('opacity', i === idx ? '1' : '0.07');
+    }
+  }
+}
+
+function nextReactionStep() {
+  const next = (currentReactionStep + 1) % REACTION_STEPS.length;
+  selectReactionStep(next);
+}
+
+function prevReactionStep() {
+  const prev = (currentReactionStep - 1 + REACTION_STEPS.length) % REACTION_STEPS.length;
+  selectReactionStep(prev);
+}
+
+function setInsulationMode(mode) {
+  const chips = document.querySelectorAll('[data-insul]');
+  chips.forEach(function (c) {
+    c.setAttribute('aria-pressed', c.getAttribute('data-insul') === mode ? 'true' : 'false');
+  });
+
+  const mixEl = document.getElementById('insul-mix');
+  const behEl = document.getElementById('insul-behavior');
+  const poresGroup = document.getElementById('insul-pores');
+
+  if (mode === 'balanced') {
+    if (mixEl) mixEl.textContent = `آجر غضاري + ركام هدم + عامل إرغاء متوازن`;
+    if (behEl) behEl.textContent = `توازن أمثل بين جدران الألومينوسيليكات المتينة والفجوات الهوائية`;
+    if (poresGroup) {
+      poresGroup.innerHTML = `
+        <circle cx="190" cy="80" r="18" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="255" cy="68" r="13" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="325" cy="90" r="21" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="405" cy="72" r="15" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="460" cy="110" r="18" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="178" cy="155" r="15" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="248" cy="148" r="22" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="330" cy="168" r="17" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="402" cy="152" r="19" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="465" cy="188" r="14" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="195" cy="235" r="20" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="275" cy="245" r="16" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="348" cy="252" r="21" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="425" cy="238" r="17" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+      `;
+    }
+  } else {
+    if (mixEl) mixEl.textContent = `مسحوق آجر غضاري + جرعة إرغاء موسّعة للمسامية`;
+    if (behEl) behEl.textContent = `اتساع الجيوب الهوائية الساكنة وتراجع الكثافة الظاهرية لتعظيم العزل الحراري`;
+    if (poresGroup) {
+      poresGroup.innerHTML = `
+        <circle cx="185" cy="76" r="27" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="258" cy="70" r="24" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="332" cy="82" r="29" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="410" cy="72" r="25" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="468" cy="112" r="24" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="176" cy="154" r="25" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="250" cy="152" r="30" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="334" cy="166" r="27" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="412" cy="154" r="28" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="468" cy="194" r="23" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="192" cy="236" r="28" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="274" cy="242" r="26" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="352" cy="248" r="29" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+        <circle cx="430" cy="238" r="26" fill="var(--pore-pocket)" stroke="var(--clay-deep)" stroke-width="1.5"/>
+      `;
+    }
+  }
+}
+
+function setConcreteMode(mode) {
+  const chips = document.querySelectorAll('[data-conc]');
+  chips.forEach(function (c) {
+    c.setAttribute('aria-pressed', c.getAttribute('data-conc') === mode ? 'true' : 'false');
+  });
+
+  const titleEl = document.getElementById('conc-detail-title');
+  const bodyEl = document.getElementById('conc-detail-body');
+  const hazardEl = document.getElementById('conc-hazard-label');
+  const thermalShield = document.getElementById('conc-shield-thermal');
+  const chemShield = document.getElementById('conc-shield-chem');
+
+  if (thermalShield) thermalShield.setAttribute('opacity', mode === 'thermal' ? '1' : '0');
+  if (chemShield) chemShield.setAttribute('opacity', mode === 'chem' ? '1' : '0');
+
+  if (mode === 'nano') {
+    if (hazardEl) hazardEl.textContent = `تعزيز الترابط البيني: السيليكا النانوية ونفايات الزجاج تغلقان المسامات الدقيقة`;
+    if (titleEl) titleEl.textContent = `تعبئة الفجوات البينية بالسيليكا النانوية`;
+    if (bodyEl) bodyEl.textContent = `تتمتع جسيمات السيليكا النانوية بمساحة سطحية نوعية كبيرة تسرّع تفاعلها مع المحلول القلوي المنشط لتشكيل هلام سيليكاتي إضافي يملأ الفراغات النانوية ويرفع التماسك الميكانيكي العام.`;
+  } else if (mode === 'thermal') {
+    if (hazardEl) hazardEl.textContent = `الاستقرار الحراري: شبكة السيليكات والألومينات تقاوم التصدّع الحراري`;
+    if (titleEl) titleEl.textContent = `المقاومة الحرارية مقارنة بالإسمنت البورتلندي`;
+    if (bodyEl) bodyEl.textContent = `تخلو الخرسانة الجيوبوليميرية من هيدروكسيد الكالسيوم الحر القابل للتفكك عند ارتفاع الحرارة، مما يمنحها ثباتاً بنيوياً أعلى تحت الإجهاد الحراري ومقاومة أفضل للتشقق.`;
+  } else {
+    if (hazardEl) hazardEl.textContent = `المقاومة الكيميائية: حصانة الشبكة الألومينوسيليكاتية ضد الأحماض والأملاح`;
+    if (titleEl) titleEl.textContent = `المناعة ضد التآكل الكيميائي والأملاح`;
+    if (bodyEl) bodyEl.textContent = `تمنع البنية المتشابكة ثلاثية الأبعاد ذات المسامات المغلقة بالسيليكا النانوية والزجاج المتفاعل نفاذ أيونات الكلوريد والكبريتات والأحماض، مما يجعلها ملائمة للبيئات القاسية.`;
+  }
+}
+
+function setMembraneMode(mode) {
+  const chips = document.querySelectorAll('[data-mem]');
+  chips.forEach(function (c) {
+    c.setAttribute('aria-pressed', c.getAttribute('data-mem') === mode ? 'true' : 'false');
+  });
+
+  const subEl = document.getElementById('mem-svg-subtitle');
+  const channels = document.getElementById('mem-pore-channels');
+  const additives = document.getElementById('mem-additives');
+  const barPore = document.getElementById('mem-bar-pore');
+  const lblPore = document.getElementById('mem-lbl-pore');
+  const barStr = document.getElementById('mem-bar-strength');
+  const lblStr = document.getElementById('mem-lbl-strength');
+  const barRem = document.getElementById('mem-bar-removal');
+  const lblRem = document.getElementById('mem-lbl-removal');
+  const noteEl = document.getElementById('mem-note');
+
+  const cfg = {
+    base: {
+      sub: `غشاء الغضار المكلس الأساسي`,
+      poreW: 15,
+      addOpacity: `0`,
+      pPct: `42%`, pLbl: `مسامية مفتوحة`,
+      sPct: `35%`, sLbl: `متانة أساسية`,
+      rPct: `72%`, rLbl: `كفاءة جيدة`,
+      note: `الغضار المكلس منفرداً يوفر تدفقاً مائياً مرتفعاً ومسامية مفتوحة واسعة؛ وبإضافة الشاموت أو السيراميك أو الزجاج بنسب موزونة يتقلّص القطر المسامي وترتفع المتانة الميكانيكية وكفاءة إزالة الحمل العضوي والبكتيري.`
+    },
+    chamotte: {
+      sub: `غشاء الغضار المكلس المدعّم بمخلفات الشاموت`,
+      poreW: 6,
+      addOpacity: `1`,
+      pPct: `86%`, pLbl: `مسام دقيقة منتظمة`,
+      sPct: `92%`, sLbl: `صلابة فائقة`,
+      rPct: `95%`, rLbl: `إزالة قصوى`,
+      note: `تتفاعل السيليكا والألومينا الوفيرة في الشاموت مع المنشط القلوي لإغلاق الفجوات الزائدة، مما يحقّق أعلى كفاءة في حجز الحمل العضوي والبكتيري مع متانة ميكانيكية متميزة.`
+    },
+    ceramic: {
+      sub: `غشاء الغضار المكلس المدعّم بنفايات السيراميك`,
+      poreW: 8,
+      addOpacity: `0.9`,
+      pPct: `78%`, pLbl: `تنظيم مسامي عالٍ`,
+      sPct: `85%`, sLbl: `متانة عالية`,
+      rPct: `90%`, rLbl: `إزالة ممتازة`,
+      note: `تسهم السيليكا الغنية في نفايات السيراميك في تقليص المسامية وتضييق الممرات المسامية بشكل متوازن، مع الحفاظ على تدفق مائي مستقر ومتانة ميكانيكية قوية.`
+    },
+    glass: {
+      sub: `غشاء الغضار المكلس المدعّم بنفايات الزجاج المتوازنة`,
+      poreW: 10,
+      addOpacity: `0.75`,
+      pPct: `68%`, pLbl: `إغلاق متوازن للمسام`,
+      sPct: `66%`, sLbl: `متانة محسّنة`,
+      rPct: `84%`, rLbl: `إزالة متقدمة`,
+      note: `تزيد الإضافة المتوازنة من نفايات الزجاج الترابط البيني عبر السيليكات الذوابة وتمنح تدفقاً مائياً مريحاً، مع مراعاة عدم تجاوز الحد الموازن حتى لا تتشكل فجوات حرة.`
+    }
+  };
+
+  const c = cfg[mode];
+  if (!c) return;
+  if (subEl) subEl.textContent = c.sub;
+  if (additives) additives.setAttribute('opacity', c.addOpacity);
+  if (channels) {
+    const w = c.poreW;
+    channels.innerHTML = `
+      <rect x="70" y="152" width="${w}" height="58"/>
+      <rect x="122" y="152" width="${w}" height="58"/>
+      <rect x="174" y="152" width="${w}" height="58"/>
+      <rect x="226" y="152" width="${w}" height="58"/>
+    `;
+  }
+  if (barPore) barPore.style.width = c.pPct;
+  if (lblPore) lblPore.textContent = c.pLbl;
+  if (barStr) barStr.style.width = c.sPct;
+  if (lblStr) lblStr.textContent = c.sLbl;
+  if (barRem) barRem.style.width = c.rPct;
+  if (lblRem) lblRem.textContent = c.rLbl;
+  if (noteEl) noteEl.textContent = c.note;
+}
+
+function selectSynergyTrack(trackKey) {
+  const cards = document.querySelectorAll('.synergy-card');
+  cards.forEach(function (card) {
+    card.setAttribute('aria-pressed', card.getAttribute('data-track') === trackKey ? 'true' : 'false');
+  });
+
+  const rows = SYNERGY_TRACKS[trackKey];
+  const tbody = document.getElementById('synergy-tbody');
+  if (!rows || !tbody) return;
+
+  tbody.innerHTML = rows.map(function (row) {
+    return `
+      <tr>
+        <td><strong>${row.comp}</strong></td>
+        <td>${row.role}</td>
+        <td>${row.effect}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function showCopyStatus(msg) {
+  const el = document.getElementById('copy-feedback');
+  if (!el) return;
+  el.textContent = msg;
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showCopyStatus(`تم نسخ ${label}: ${text}`);
+    }).catch(function () {
+      showCopyStatus(`بيانات ${label}: ${text}`);
+    });
+  } else {
+    showCopyStatus(`بيانات ${label}: ${text}`);
+  }
+}
+
+function copyFullCard() {
+  const card = [
+    `الدكتور عبد الرزاق حمال — مشروع حلول جيوبوليميرية مستدامة (قمة S³ 2026)`,
+    `جامعة حلب — كلية الهندسة الكهربائية والإلكترونية`,
+    `البريد الشخصي: hammal1986@gmail.com`,
+    `البريد الجامعي: ab.hammal@alepuniv.edu.sy`,
+    `الهاتف / واتساب: 00963-940957320`,
+    `ORCID: 0000-0003-1828-1376`
+  ].join('\n');
+  copyText(card, `بطاقة التواصل كاملة`);
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  selectMaterial('clay');
+  selectReactionStep(0);
+  setInsulationMode('balanced');
+  setConcreteMode('nano');
+  setMembraneMode('base');
+  selectSynergyTrack('insulation');
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) {
+      if (!el.classList.contains('is-visible')) {
+        observer.observe(el);
+      }
+    });
+  } else {
+    reveals.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+  }
+});
+</script>
+</body>
+</html>
